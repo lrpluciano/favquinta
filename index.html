@@ -3,1657 +3,913 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ebook MIT App Inventor - Guia Completo e Interativo</title>
+    <meta name="description" content="Material educacional interativo - Introdução a Projeto de Software para o curso de ADS">
+    <title>Unidade I: Introdução a Projeto de Software | ADS</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --bg-dark: #0a0f1a;
+            --bg-dark-2: #111827;
+            --bg-card: #1a2332;
+            --bg-card-hover: #243044;
+            --primary: #3b82f6;
+            --primary-light: #60a5fa;
+            --primary-glow: rgba(59, 130, 246, 0.3);
+            --secondary: #8b5cf6;
+            --accent: #ef4444;
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --cyan: #06b6d4;
+            --text-main: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-light: rgba(255, 255, 255, 0.12);
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-code: 'Fira Code', monospace;
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 40px rgba(59, 130, 246, 0.15);
         }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Lato', sans-serif;
-            color: #1a1a1a;
-            background-color: #ffffff;
-            line-height: 1.6;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
         }
 
-        h1, h2, h3, h4, h5, h6 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 700;
-            letter-spacing: -0.02em;
+        /* Background Pattern seguro para iframe */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(59, 130, 246, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
         }
 
-        h1 { font-size: 3rem; }
-        h2 { font-size: 1.875rem; }
-        h3 { font-size: 1.5rem; }
-        h4 { font-size: 1.25rem; }
-
-        code, pre {
-            font-family: 'IBM Plex Mono', monospace;
-            background-color: #f3f4f6;
-            padding: 0.25rem 0.5rem;
-            border-radius: 0.25rem;
-        }
-
-        /* Header */
+        /* ========== HEADER ========== */
         header {
-            background: linear-gradient(to right, #0066cc, #0052a3);
-            color: white;
-            padding: 3rem 1rem;
-        }
-
-        header h1 {
-            margin-bottom: 1rem;
-            color: white;
-        }
-
-        header p {
-            font-size: 1.25rem;
-            color: #dbeafe;
-        }
-
-        .container {
-            max-width: 56rem;
-            margin: 0 auto;
-            padding: 0 1rem;
-        }
-
-        main {
-            padding: 3rem 1rem;
-        }
-
-        /* Navigation Toggle Button */
-        .nav-toggle {
-            position: fixed;
-            top: 1rem;
-            right: 1rem;
+            position: sticky;
+            top: 0;
             z-index: 1000;
-            background: linear-gradient(to right, #0066cc, #0052a3);
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 56px;
-            height: 56px;
-            cursor: pointer;
+            background: rgba(10, 15, 26, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 2rem;
+            height: 70px;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.4);
-            transition: all 200ms ease;
-        }
-
-        .nav-toggle:hover {
-            transform: scale(1.1);
-            box-shadow: 0 6px 16px rgba(0, 102, 204, 0.5);
-        }
-
-        .nav-toggle:focus {
-            outline: 2px solid #ff6b35;
-            outline-offset: 2px;
-        }
-
-        .nav-toggle svg {
-            width: 24px;
-            height: 24px;
-            transition: transform 200ms;
-        }
-
-        .nav-toggle.active svg {
-            transform: rotate(90deg);
-        }
-
-        /* Sidebar Navigation */
-        .nav-sidebar {
-            position: fixed;
-            top: 0;
-            right: -320px;
-            width: 300px;
-            height: 100vh;
-            background-color: #ffffff;
-            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
-            z-index: 999;
-            transition: right 300ms ease;
-            overflow-y: auto;
-            padding: 1.5rem;
-        }
-
-        .nav-sidebar.open {
-            right: 0;
-        }
-
-        .nav-sidebar h3 {
-            font-weight: 700;
-            color: #1a1a1a;
-            margin-bottom: 1rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 2px solid #e5e7eb;
-            font-size: 1.25rem;
-        }
-
-        .nav-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            z-index: 998;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 300ms ease;
-        }
-
-        .nav-overlay.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .nav-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .nav-btn {
-            text-align: left;
-            padding: 0.875rem 1rem;
-            border-radius: 0.5rem;
-            transition: all 150ms;
-            background-color: #f9fafb;
-            color: #374151;
-            border: 1px solid #e5e7eb;
-            cursor: pointer;
-            font-size: 0.95rem;
-            font-family: inherit;
-            width: 100%;
-        }
-
-        .nav-btn:hover {
-            background-color: #eff6ff;
-            border-color: #0066cc;
-            transform: translateX(4px);
-        }
-
-        .nav-btn:focus {
-            outline: 2px solid #0066cc;
-            outline-offset: 2px;
-        }
-
-        .nav-btn.active {
-            background-color: #ff6b35;
-            color: white;
-            border-color: #ff6b35;
-        }
-
-        /* Progress indicator in sidebar */
-        .nav-progress {
-            margin-top: 1.5rem;
-            padding-top: 1rem;
-            border-top: 2px solid #e5e7eb;
-        }
-
-        .nav-progress-text {
-            font-size: 0.875rem;
-            color: #666666;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Sections */
-        .sections {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .section {
-            border: 1px solid #e5e7eb;
-            border-radius: 0.5rem;
-            overflow: hidden;
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-            transition: box-shadow 150ms;
-        }
-
-        .section:hover {
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-        .section-header {
-            width: 100%;
-            padding: 1.5rem;
-            background-color: #f9fafb;
-            display: flex;
-            align-items: center;
             justify-content: space-between;
-            transition: background-color 150ms;
-            border: none;
-            cursor: pointer;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #1a1a1a;
-            font-family: 'Playfair Display', serif;
-        }
-
-        .section-header:hover {
-            background-color: #f3f4f6;
-        }
-
-        .section-header:focus {
-            outline: 2px solid #0066cc;
-            outline-offset: -2px;
-        }
-
-        .section-content {
-            padding: 2rem;
-            background-color: white;
-            border-top: 1px solid #e5e7eb;
-            display: none;
-        }
-
-        .section-content.active {
-            display: block;
-            animation: slideDown 300ms ease-out;
-        }
-
-        @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .chevron {
-            width: 28px;
-            height: 28px;
-            transition: transform 150ms;
-            flex-shrink: 0;
-        }
-
-        .section-header .chevron.rotated {
-            transform: rotate(180deg);
-        }
-
-        /* Content Styles */
-        .space-y-6 > * + * { margin-top: 1.5rem; }
-        .space-y-4 > * + * { margin-top: 1rem; }
-        .space-y-2 > * + * { margin-top: 0.5rem; }
-
-        .gap-6 { gap: 1.5rem; }
-        .gap-4 { gap: 1rem; }
-        .gap-2 { gap: 0.5rem; }
-
-        .p-6 { padding: 1.5rem; }
-        .p-4 { padding: 1rem; }
-        .p-8 { padding: 2rem; }
-
-        .mb-4 { margin-bottom: 1rem; }
-        .mb-3 { margin-bottom: 0.75rem; }
-        .mb-2 { margin-bottom: 0.5rem; }
-        .mb-6 { margin-bottom: 1.5rem; }
-
-        .mt-8 { margin-top: 2rem; }
-        .mt-6 { margin-top: 1.5rem; }
-
-        .text-lg { font-size: 1.125rem; }
-        .text-xl { font-size: 1.25rem; }
-        .text-2xl { font-size: 1.5rem; }
-        .text-sm { font-size: 0.875rem; }
-
-        .text-gray-700 { color: #374151; }
-        .text-gray-900 { color: #1a1a1a; }
-        .text-blue-900 { color: #1e3a8a; }
-        .text-blue-600 { color: #0066cc; }
-        .text-orange-900 { color: #92400e; }
-        .text-orange-600 { color: #ff6b35; }
-
-        .bg-blue-50 {
-            background-color: #eff6ff;
-            border-left: 4px solid #0066cc;
-            padding: 1.5rem;
-            border-radius: 0.5rem;
-        }
-
-        .bg-orange-50 {
-            background-color: #fff7ed;
-            border: 1px solid #fed7aa;
-            padding: 1.5rem;
-            border-radius: 0.5rem;
-        }
-
-        .bg-gray-50 {
-            background-color: #f9fafb;
-            padding: 1.5rem;
-            border-radius: 0.5rem;
-        }
-
-        .bg-gradient-blue {
-            background: linear-gradient(to bottom right, #eff6ff, #dbeafe);
-            padding: 1.5rem;
-            border-radius: 0.5rem;
-            border: 2px solid #93c5fd;
-        }
-
-        .bg-gradient-orange {
-            background: linear-gradient(to bottom right, #fff7ed, #ffedd5);
-            padding: 1.5rem;
-            border-radius: 0.5rem;
-            border: 2px solid #fed7aa;
-        }
-
-        .border-l-4 {
-            border-left: 4px solid;
-            padding-left: 1rem;
-        }
-
-        .border-l-blue { border-left-color: #0066cc; }
-        .border-l-orange { border-left-color: #ff6b35; }
-        .border-l-red { border-left-color: #ef4444; }
-        .border-l-green { border-left-color: #10b981; }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 0.5rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            margin: 1rem 0;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.875rem;
-            margin: 1rem 0;
-        }
-
-        th {
-            padding: 1rem;
-            text-align: left;
-            font-weight: 700;
-            color: #1a1a1a;
-            background-color: #f3f4f6;
-            border-bottom: 2px solid #d1d5db;
-        }
-
-        td {
-            padding: 1rem;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        tr:hover {
-            background-color: #f9fafb;
-        }
-
-        a {
-            color: #0066cc;
-            text-decoration: none;
-            transition: color 150ms;
-        }
-
-        a:hover {
-            color: #0052a3;
-            text-decoration: underline;
-        }
-
-        a:focus {
-            outline: 2px solid #0066cc;
-            outline-offset: 2px;
-        }
-
-        .btn {
-            display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            border-radius: 0.5rem;
-            transition: all 150ms;
-            font-weight: 600;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 1rem;
         }
 
-        .btn:focus {
-            outline: 2px solid #0066cc;
-            outline-offset: 2px;
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-code); font-size: 1rem; font-weight: 700; color: #fff;
+        }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-title { font-size: 1rem; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px; line-height: 1.2; }
+        .logo-subtitle { font-size: 0.7rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 1.5px; }
+
+        .nav-desktop { display: flex; align-items: center; gap: 4px; }
+        .nav-link {
+            color: var(--text-muted); text-decoration: none; font-size: 0.82rem; font-weight: 500;
+            padding: 8px 14px; border-radius: 8px; transition: all 0.2s ease; white-space: nowrap;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--primary-light); background: rgba(59, 130, 246, 0.1); }
+
+        .menu-toggle {
+            display: none; background: none; border: 1px solid var(--border-light);
+            color: var(--text-main); padding: 10px 12px; border-radius: 10px; cursor: pointer; font-size: 1.4rem;
         }
 
-        .btn-blue {
-            background-color: #0066cc;
-            color: white;
+        .nav-mobile {
+            display: none; position: absolute; top: 100%; left: 0; right: 0;
+            background: rgba(10, 15, 26, 0.98); border-bottom: 1px solid var(--border-color); padding: 1rem;
         }
+        .nav-mobile.open { display: flex; flex-direction: column; gap: 4px; }
+        .nav-mobile .nav-link { display: block; padding: 12px 16px; }
 
-        .btn-blue:hover {
-            background-color: #0052a3;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
-            text-decoration: none;
+        /* ========== PROGRESS BAR ========== */
+        .progress-bar-container { position: fixed; top: 70px; left: 0; right: 0; height: 3px; background: var(--bg-dark); z-index: 999; }
+        .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary), var(--cyan)); transition: width 0.3s ease; }
+
+        /* ========== HERO ========== */
+        .hero { position: relative; z-index: 1; padding: 5rem 2rem 4rem; max-width: 1000px; margin: 0 auto; text-align: center; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px;
+            background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.25);
+            color: var(--primary-light); border-radius: 50px; font-size: 0.8rem; font-weight: 600;
+            margin-bottom: 2rem; text-transform: uppercase; letter-spacing: 1.5px;
         }
-
-        .btn-orange {
-            background-color: #ff6b35;
-            color: white;
+        .hero h1 { font-size: 3.2rem; font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -1.5px; }
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary), var(--cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
         }
+        .hero-description { font-size: 1.15rem; color: var(--text-secondary); max-width: 700px; margin: 0 auto 2.5rem; line-height: 1.8; }
+        .hero-meta { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 3rem; }
+        .hero-meta-item { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.9rem; }
+        .hero-meta-icon { width: 36px; height: 36px; background: rgba(59, 130, 246, 0.1); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
 
-        .btn-orange:hover {
-            background-color: #e55a1f;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
-            text-decoration: none;
+        .topics-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; max-width: 1000px; margin: 0 auto; }
+        .topic-btn {
+            background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-secondary);
+            padding: 16px; border-radius: 14px; cursor: pointer; text-align: left; transition: all 0.3s ease; font-family: var(--font-main);
         }
-
-        .btn-group {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: center;
+        .topic-btn:hover, .topic-btn.active {
+            border-color: var(--primary); background: rgba(59, 130, 246, 0.08); transform: translateY(-3px); box-shadow: var(--shadow-glow);
         }
+        .topic-btn-number { font-family: var(--font-code); font-size: 0.75rem; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
+        .topic-btn-title { font-size: 0.85rem; font-weight: 600; line-height: 1.4; }
 
-        .grid-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
+        /* ========== LAYOUT ========== */
+        .container { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 2rem; }
+        section { margin-bottom: 5rem; scroll-margin-top: 90px; }
+        .section-header { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); }
+        .section-label { font-family: var(--font-code); font-size: 0.8rem; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 10px; }
+        .section-label::before { content: ''; width: 20px; height: 2px; background: var(--primary); }
+        .section-title { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 0.75rem; line-height: 1.2; }
+        .section-desc { font-size: 1.05rem; color: var(--text-muted); max-width: 700px; line-height: 1.8; }
+
+        /* ========== CONTENT BLOCKS & CARDS ========== */
+        .content-block { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 2rem; margin-bottom: 1.5rem; }
+        .content-block h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 12px; }
+        .content-block p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.8; }
+        .content-block p:last-child { margin-bottom: 0; }
+        .content-block strong { color: var(--text-main); }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+        .card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 1.75rem; transition: all 0.3s ease; }
+        .card:hover { border-color: var(--border-light); transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+        .card-icon { width: 50px; height: 50px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1.25rem; }
+        .card-icon.blue { background: rgba(59, 130, 246, 0.15); }
+        .card-icon.purple { background: rgba(139, 92, 246, 0.15); }
+        .card-icon.green { background: rgba(16, 185, 129, 0.15); }
+        .card-icon.amber { background: rgba(245, 158, 11, 0.15); }
+        .card h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--text-main); }
+        .card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin: 0; }
+
+        /* ========== HIGHLIGHTS & DEFINITIONS ========== */
+        .highlight-box { border-radius: 16px; padding: 1.5rem; margin: 1.5rem 0; }
+        .highlight-box.info { background: rgba(59, 130, 246, 0.08); border-left: 4px solid var(--primary); }
+        .highlight-box.success { background: rgba(16, 185, 129, 0.08); border-left: 4px solid var(--emerald); }
+        .highlight-box.warning { background: rgba(245, 158, 11, 0.08); border-left: 4px solid var(--amber); }
+        .highlight-box.danger { background: rgba(239, 68, 68, 0.08); border-left: 4px solid var(--accent); }
+        .highlight-box.purple { background: rgba(139, 92, 246, 0.08); border-left: 4px solid var(--secondary); }
+        .highlight-box-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 8px; }
+        .highlight-box.info .highlight-box-title { color: var(--primary-light); }
+        .highlight-box.success .highlight-box-title { color: var(--emerald); }
+        .highlight-box.warning .highlight-box-title { color: var(--amber); }
+        .highlight-box.danger .highlight-box-title { color: var(--accent); }
+        .highlight-box.purple .highlight-box-title { color: var(--secondary); }
+        .highlight-box p { color: var(--text-secondary); font-size: 0.9rem; margin: 0; line-height: 1.7; }
+
+        .definition-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(139, 92, 246, 0.05));
+            border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 16px; padding: 1.75rem; margin: 1.5rem 0; position: relative;
         }
+        .definition-box::before { content: '📖'; position: absolute; top: -15px; left: 20px; font-size: 1.5rem; }
+        .definition-label { font-size: 0.75rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.75rem; }
+        .definition-text { font-size: 1rem; color: var(--text-secondary); line-height: 1.8; font-style: italic; }
+        .definition-source { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.75rem; font-style: normal; }
 
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
+        .quote-box {
+            background: var(--bg-dark-2); border-radius: 16px; padding: 2rem; margin: 2rem 0; border: 1px solid var(--border-color); position: relative;
         }
+        .quote-box::before { content: '"'; position: absolute; top: -10px; left: 20px; font-size: 5rem; color: var(--primary); opacity: 0.3; font-family: Georgia, serif; line-height: 1; }
+        .quote-text { font-size: 1.1rem; color: var(--text-secondary); font-style: italic; line-height: 1.8; position: relative; z-index: 1; }
+        .quote-author { margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted); font-style: normal; }
+        .quote-author strong { color: var(--primary-light); }
 
-        .card {
-            padding: 1.5rem;
-            border-radius: 0.5rem;
-            border: 1px solid #e5e7eb;
-            background-color: #f9fafb;
+        /* ========== LISTS ========== */
+        .styled-list { list-style: none; padding: 0; }
+        .styled-list li { position: relative; padding-left: 2rem; margin-bottom: 1rem; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
+        .styled-list li::before { content: '→'; position: absolute; left: 0; color: var(--primary); font-weight: 700; }
+
+        .numbered-list { list-style: none; padding: 0; counter-reset: list-counter; }
+        .numbered-list li { position: relative; padding-left: 3rem; margin-bottom: 1.25rem; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; counter-increment: list-counter; }
+        .numbered-list li::before { content: counter(list-counter, decimal-leading-zero); position: absolute; left: 0; top: -2px; font-family: var(--font-code); font-size: 1.4rem; font-weight: 700; color: var(--primary); opacity: 0.6; }
+
+        /* ========== TABLE ========== */
+        .table-wrapper { overflow-x: auto; margin: 1.5rem 0; border-radius: 12px; border: 1px solid var(--border-color); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        thead { background: rgba(59, 130, 246, 0.08); }
+        th { padding: 14px 18px; text-align: left; font-weight: 600; color: var(--primary-light); border-bottom: 2px solid var(--border-color); white-space: nowrap; }
+        td { padding: 14px 18px; border-bottom: 1px solid var(--border-color); color: var(--text-secondary); }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255, 255, 255, 0.02); }
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+        .badge-blue { background: rgba(59, 130, 246, 0.15); color: var(--primary-light); }
+        .badge-purple { background: rgba(139, 92, 246, 0.15); color: var(--secondary); }
+        .badge-green { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
+        .badge-amber { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+        .badge-red { background: rgba(239, 68, 68, 0.15); color: var(--accent); }
+
+        /* ========== VIDEO LINK CARDS (Substitui Iframe) ========== */
+        .video-link-card {
+            display: flex; background: var(--bg-card); border: 1px solid var(--border-color);
+            border-radius: 18px; overflow: hidden; cursor: pointer; transition: all 0.3s ease; margin: 2rem 0; text-decoration: none; color: inherit;
         }
-
-        ul {
-            list-style-position: inside;
-            margin-left: 0;
+        .video-link-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 30px rgba(59, 130, 246, 0.1); }
+        .video-link-thumbnail { width: 260px; min-height: 170px; display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0; }
+        .video-link-play {
+            width: 64px; height: 64px; background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #fff; transition: all 0.3s ease; padding-left: 4px;
         }
+        .video-link-card:hover .video-link-play { background: var(--primary); border-color: var(--primary); transform: scale(1.15); box-shadow: 0 0 25px rgba(59,130,246,0.5); }
+        .video-link-info { padding: 1.75rem; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; }
+        .video-link-badge { font-size: 0.7rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1.5px; }
+        .video-link-info h4 { font-size: 1.15rem; font-weight: 700; color: var(--text-main); margin: 0; }
+        .video-link-info p { font-size: 0.9rem; color: var(--text-muted); margin: 0; line-height: 1.7; }
+        .video-link-cta { color: var(--primary-light); font-weight: 600; font-size: 0.9rem; margin-top: 0.5rem; }
 
-        li {
-            margin-bottom: 0.5rem;
-        }
+        /* ========== DIAGRAMS & ARCHITECTURE ========== */
+        .diagram-container { background: var(--bg-dark-2); border: 1px solid var(--border-color); border-radius: 18px; padding: 2rem; margin: 2rem 0; text-align: center; }
+        .diagram-container svg { max-width: 100%; height: auto; }
 
-        ol {
-            list-style-position: inside;
-            margin-left: 0;
-        }
+        .arch-layers { display: flex; flex-direction: column; gap: 12px; margin: 2rem 0; }
+        .arch-layer { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1.25rem; transition: all 0.3s ease; cursor: pointer; }
+        .arch-layer:hover { transform: translateX(10px); border-color: var(--border-light); }
+        .arch-layer-num { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: var(--font-code); font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+        .arch-layer-content { flex: 1; }
+        .arch-layer-title { font-size: 1rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+        .arch-layer-desc { font-size: 0.85rem; color: var(--text-muted); }
+        .arch-layer-tag { font-family: var(--font-code); font-size: 0.75rem; padding: 6px 12px; background: rgba(255,255,255,0.05); border-radius: 8px; color: var(--text-muted); white-space: nowrap; }
+        .arch-layer.l1 .arch-layer-num { background: rgba(239, 68, 68, 0.15); color: var(--accent); }
+        .arch-layer.l2 .arch-layer-num { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+        .arch-layer.l3 .arch-layer-num { background: rgba(59, 130, 246, 0.15); color: var(--primary-light); }
+        .arch-layer.l4 .arch-layer-num { background: rgba(16, 185, 129, 0.15); color: var(--emerald); }
 
-        ol li {
-            margin-bottom: 0.5rem;
-        }
+        .flow-diagram { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 2rem 0; padding: 2rem; background: var(--bg-dark-2); border-radius: 18px; border: 1px solid var(--border-color); }
+        .flow-step { background: var(--bg-card); border: 2px solid var(--border-color); border-radius: 14px; padding: 1.25rem; text-align: center; min-width: 140px; transition: all 0.3s ease; }
+        .flow-step:hover { transform: scale(1.05); border-color: var(--primary); }
+        .flow-step-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+        .flow-step-title { font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+        .flow-step-desc { font-size: 0.75rem; color: var(--text-muted); }
+        .flow-arrow { color: var(--primary); font-size: 1.5rem; font-weight: 700; }
 
-        strong {
-            font-weight: 700;
-        }
+        /* ========== CASE STUDY ========== */
+        .case-study-box { background: linear-gradient(135deg, var(--bg-card), var(--bg-dark-2)); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 20px; padding: 2.5rem; margin: 2rem 0; position: relative; overflow: hidden; }
+        .case-study-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--secondary), var(--primary), var(--cyan)); }
+        .case-study-label { position: absolute; top: 20px; right: 24px; background: linear-gradient(135deg, var(--secondary), var(--primary)); color: #fff; font-size: 0.7rem; font-weight: 800; padding: 6px 14px; border-radius: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .case-study-title { font-size: 1.5rem; font-weight: 800; color: var(--primary-light); margin-bottom: 0.5rem; }
 
-        .highlight {
-            background-color: #fef08a;
-            padding: 0.125rem 0.25rem;
-        }
+        /* ========== QUIZ ========== */
+        .quiz-container { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 2.5rem; margin: 3rem 0; }
+        .quiz-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); }
+        .quiz-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--secondary), var(--primary)); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .quiz-title { font-size: 1.3rem; font-weight: 800; }
+        .quiz-subtitle { font-size: 0.85rem; color: var(--text-muted); }
+        .quiz-question { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 1.7; padding: 1.25rem; background: var(--bg-dark-2); border-radius: 12px; border-left: 4px solid var(--secondary); }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+        .quiz-option { background: var(--bg-dark-2); border: 2px solid var(--border-color); border-radius: 14px; padding: 1rem 1.25rem; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; gap: 12px; font-size: 0.95rem; color: var(--text-secondary); }
+        .quiz-option:hover:not(.disabled) { border-color: var(--primary); background: rgba(59, 130, 246, 0.05); }
+        .quiz-option-letter { width: 32px; height: 32px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: var(--text-muted); flex-shrink: 0; }
+        .quiz-option.correct { border-color: var(--emerald); background: rgba(16, 185, 129, 0.1); }
+        .quiz-option.correct .quiz-option-letter { background: var(--emerald); color: #fff; }
+        .quiz-option.wrong { border-color: var(--accent); background: rgba(239, 68, 68, 0.1); }
+        .quiz-option.wrong .quiz-option-letter { background: var(--accent); color: #fff; }
+        .quiz-feedback { margin-top: 1.25rem; padding: 1.25rem; border-radius: 12px; font-size: 0.9rem; line-height: 1.7; display: none; }
+        .quiz-feedback.show { display: block; }
+        .quiz-feedback.correct { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--emerald); }
+        .quiz-feedback.wrong { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--accent); }
 
-        /* Footer */
-        footer {
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 1px solid #e5e7eb;
-        }
+        /* ========== TABS ========== */
+        .tabs-container { margin: 2rem 0; }
+        .tabs-header { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; }
+        .tab-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: all 0.2s ease; font-family: var(--font-main); }
+        .tab-btn:hover, .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .footer-content {
-            background: linear-gradient(to right, #0066cc, #0052a3);
-            border-radius: 0.5rem;
-            padding: 2rem;
-            text-align: center;
-            color: white;
-        }
+        /* ========== TOAST ========== */
+        .toast-container { position: fixed; top: 90px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+        .toast { padding: 1rem 1.5rem; border-radius: 14px; font-size: 0.9rem; max-width: 400px; box-shadow: var(--shadow-lg); animation: slideIn 0.3s ease, fadeOut 0.3s ease 3.7s forwards; }
+        .toast-success { background: rgba(16, 185, 129, 0.95); color: #fff; }
+        .toast-error { background: rgba(239, 68, 68, 0.95); color: #fff; }
+        .toast-info { background: rgba(59, 130, 246, 0.95); color: #fff; }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes fadeOut { to { opacity: 0; transform: translateY(-20px); } }
 
-        .footer-content h3 {
-            margin-bottom: 1rem;
-            color: white;
-        }
+        /* ========== REFERENCES ========== */
+        .references-list { list-style: none; padding: 0; }
+        .references-list li { padding: 1rem 0; border-bottom: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; padding-left: 1.5rem; position: relative; }
+        .references-list li::before { content: '📚'; position: absolute; left: 0; }
+        .references-list li:last-child { border-bottom: none; }
 
-        .footer-content p {
-            color: #dbeafe;
-            margin-bottom: 1.5rem;
-        }
+        /* ========== FOOTER ========== */
+        footer { position: relative; z-index: 1; border-top: 1px solid var(--border-color); padding: 3rem 2rem; text-align: center; background: var(--bg-dark); }
+        .footer-content { max-width: 600px; margin: 0 auto; }
+        .footer-logo { font-family: var(--font-code); font-size: 1.1rem; font-weight: 700; color: var(--text-main); margin-bottom: 1rem; }
+        .footer-text { color: var(--text-muted); font-size: 0.85rem; line-height: 1.7; }
+        .footer-divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 2px; margin: 1.5rem auto; }
+        .footer-professor { color: var(--text-muted); font-size: 0.8rem; margin-top: 1rem; }
 
-        .footer-credits {
-            margin-top: 2rem;
-            text-align: center;
-            color: #666666;
-            font-size: 0.875rem;
-        }
+        /* ========== FOCUS & A11Y ========== */
+        *:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
-        .progress-bar {
-            width: 100%;
-            height: 4px;
-            background-color: #e5e7eb;
-            border-radius: 2px;
-            margin: 1rem 0;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(to right, #0066cc, #ff6b35);
-            width: 0%;
-            transition: width 300ms ease-out;
-        }
-
-        /* Skip Link para Acessibilidade */
-        .skip-link {
-            position: absolute;
-            top: -40px;
-            left: 0;
-            background: #0066cc;
-            color: white;
-            padding: 8px 16px;
-            z-index: 100;
-            transition: top 0.3s;
-            text-decoration: none;
-        }
-
-        .skip-link:focus {
-            top: 0;
-        }
-
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 768px) {
-            h1 { font-size: 2rem; }
-            h2 { font-size: 1.5rem; }
-            h3 { font-size: 1.25rem; }
-            
-            .nav-toggle {
-                width: 48px;
-                height: 48px;
-                top: 0.75rem;
-                right: 0.75rem;
-            }
-
-            .nav-sidebar {
-                width: 100%;
-                right: -100%;
-            }
-
-            .grid-2 {
-                grid-template-columns: 1fr;
-            }
-
-            .grid-3 {
-                grid-template-columns: 1fr;
-            }
-
-            .btn-group {
-                flex-direction: column;
-            }
-
-            .btn {
-                justify-content: center;
-                width: 100%;
-            }
-
-            table {
-                font-size: 0.75rem;
-            }
-
-            th, td {
-                padding: 0.75rem;
-            }
+            header { padding: 0 1rem; }
+            .nav-desktop { display: none; }
+            .menu-toggle { display: block; }
+            .hero { padding: 3rem 1.5rem 2.5rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .topics-nav { grid-template-columns: repeat(2, 1fr); }
+            .container { padding: 1.5rem 1rem; }
+            .section-title { font-size: 1.6rem; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .flow-diagram { flex-direction: column; }
+            .flow-arrow { transform: rotate(90deg); }
+            .arch-layer { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .video-link-card { flex-direction: column; }
+            .video-link-thumbnail { width: 100%; min-height: 160px; }
         }
+        @media (max-width: 480px) { .topics-nav { grid-template-columns: 1fr; } .hero-meta { flex-direction: column; gap: 1rem; } }
+        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition-duration: 0.01ms !important; } html { scroll-behavior: auto; } }
     </style>
 </head>
 <body>
-    <!-- Skip Link para Acessibilidade -->
-    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
 
-    <!-- Header -->
+    <div class="toast-container" id="toastContainer"></div>
+    <div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+
     <header>
-        <div class="container">
-            <h1>📱 Ebook: MIT App Inventor</h1>
-            <p>Guia Completo e Interativo para Pré-Aula</p>
-        </div>
+        <a href="#" class="logo" aria-label="Página inicial">
+            <div class="logo-icon">&lt;/&gt;</div>
+            <div class="logo-text">
+                <span class="logo-title">Projeto de Software</span>
+                <span class="logo-subtitle">ADS • Unidade I</span>
+            </div>
+        </a>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <nav class="nav-desktop" role="navigation" aria-label="Menu principal">
+            <a href="#gestao" class="nav-link active">Gestão</a>
+            <a href="#equipe" class="nav-link">Equipe</a>
+            <a href="#conflitos" class="nav-link">Conflitos</a>
+            <a href="#ciclo-vida" class="nav-link">Ciclo de Vida</a>
+            <a href="#processos" class="nav-link">Processos</a>
+            <a href="#arquitetura" class="nav-link">Arquitetura</a>
+            <a href="#caso-pratico" class="nav-link">Caso Prático</a>
+        </nav>
+        <nav class="nav-mobile" id="mobileNav" role="navigation" aria-label="Menu mobile">
+            <a href="#gestao" class="nav-link" onclick="closeMenu()">01. Gestão de Projetos</a>
+            <a href="#equipe" class="nav-link" onclick="closeMenu()">02. Equipe e Matrizes</a>
+            <a href="#conflitos" class="nav-link" onclick="closeMenu()">03. Conflitos</a>
+            <a href="#ciclo-vida" class="nav-link" onclick="closeMenu()">04. Ciclo de Vida</a>
+            <a href="#processos" class="nav-link" onclick="closeMenu()">05. Processos (TAP)</a>
+            <a href="#arquitetura" class="nav-link" onclick="closeMenu()">06. Arquitetura</a>
+            <a href="#caso-pratico" class="nav-link" onclick="closeMenu()">07. Caso Prático</a>
+        </nav>
     </header>
 
-    <!-- Main Content -->
-    <main id="main-content">
-        <div class="container">
-            <!-- Navigation Toggle Button -->
-            <button class="nav-toggle" id="navToggle" aria-label="Abrir índice" aria-expanded="false" aria-controls="navSidebar">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
+    <div class="hero">
+        <div class="hero-badge">Análise e Desenvolvimento de Sistemas</div>
+        <h1>Introdução a <span class="gradient-text">Projeto de Software</span></h1>
+        <p class="hero-description">Este material foi preparado especialmente para você, estudante. Navegue pelos conteúdos, assista aos vídeos, resolva os exercícios e construa uma base sólida para sua formação profissional.</p>
+        <div class="hero-meta">
+            <div class="hero-meta-item"><div class="hero-meta-icon">👨‍🏫</div><span>Prof. Me Marco Ikuro Hisatomi</span></div>
+            <div class="hero-meta-item"><div class="hero-meta-icon">📄</div><span>7 Módulos de Estudo</span></div>
+            <div class="hero-meta-item"><div class="hero-meta-icon">🎯</div><span>Exercícios Práticos</span></div>
+            <div class="hero-meta-item"><div class="hero-meta-icon">⏱️</div><span>Estudo Autônomo</span></div>
+        </div>
+        <div class="topics-nav">
+            <button class="topic-btn active" onclick="scrollToSection('gestao')"><div class="topic-btn-number">01</div><div class="topic-btn-title">Importância da Gestão de Projetos</div></button>
+            <button class="topic-btn" onclick="scrollToSection('equipe')"><div class="topic-btn-number">02</div><div class="topic-btn-title">Equipe e Matriz de Responsabilidades</div></button>
+            <button class="topic-btn" onclick="scrollToSection('conflitos')"><div class="topic-btn-number">03</div><div class="topic-btn-title">Problemas e Conflitos no Projeto</div></button>
+            <button class="topic-btn" onclick="scrollToSection('ciclo-vida')"><div class="topic-btn-number">04</div><div class="topic-btn-title">Ciclo de Vida do Projeto</div></button>
+            <button class="topic-btn" onclick="scrollToSection('processos')"><div class="topic-btn-number">05</div><div class="topic-btn-title">Processos e Termo de Abertura</div></button>
+            <button class="topic-btn" onclick="scrollToSection('arquitetura')"><div class="topic-btn-number">06</div><div class="topic-btn-title">Arquitetura de Software</div></button>
+            <button class="topic-btn" onclick="scrollToSection('caso-pratico')"><div class="topic-btn-number">07</div><div class="topic-btn-title">Estudo de Caso Integrado</div></button>
+        </div>
+    </div>
 
-            <!-- Navigation Overlay -->
-            <div class="nav-overlay" id="navOverlay"></div>
-
-            <!-- Sidebar Navigation -->
-            <nav class="nav-sidebar" id="navSidebar" aria-label="Índice do conteúdo">
-                <h3>📑 Índice Completo</h3>
-                <div class="nav-list" role="list">
-                    <button class="nav-btn active" onclick="scrollToSection('intro')" aria-current="true">Bem-vindo</button>
-                    <button class="nav-btn" onclick="scrollToSection('what')">O que é?</button>
-                    <button class="nav-btn" onclick="scrollToSection('resources')">Recursos</button>
-                    <button class="nav-btn" onclick="scrollToSection('components')">Componentes</button>
-                    <button class="nav-btn" onclick="scrollToSection('blocks')">Blocos</button>
-                    <button class="nav-btn" onclick="scrollToSection('types')">Tipos de Apps</button>
-                    <button class="nav-btn" onclick="scrollToSection('comparison')">Comparação</button>
-                    <button class="nav-btn" onclick="scrollToSection('limitations')">Limitações</button>
-                    <button class="nav-btn" onclick="scrollToSection('getting-started')">Começar</button>
-                    <button class="nav-btn" onclick="scrollToSection('advanced')">Avançado</button>
-                    <button class="nav-btn" onclick="scrollToSection('best-practices')">Boas Práticas</button>
-                    <button class="nav-btn" onclick="scrollToSection('reflection')">Reflexão</button>
+    <div class="container">
+        <!-- MÓDULO 01 -->
+        <section id="gestao">
+            <div class="section-header">
+                <div class="section-label">Módulo 01</div>
+                <h2 class="section-title">Importância da Gestão de Projetos</h2>
+                <p class="section-desc">Com as grandes transformações digitais, o desenvolvimento de software é um dos setores que têm apresentado crescimento rápido. Entenda por que a gestão é fundamental.</p>
+            </div>
+            <div class="definition-box">
+                <div class="definition-label">Definição</div>
+                <p class="definition-text">"Projeto" vem do latim <strong>projectus</strong> e significa "Plano, planejamento que se faz com a intenção de realizar ou desenvolver alguma coisa." Toda atividade que tenha relevância deve ter um planejamento desenvolvido antes.</p>
+                <p class="definition-source">Fonte: PROJETO, 2020</p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=7Mvl425gVjk" target="_blank" rel="noopener noreferrer" class="video-link-card" aria-label="Assistir vídeo: Introdução ao Gerenciamento de Projetos">
+                <div class="video-link-thumbnail" style="background: linear-gradient(135deg, #1e3a5f, #0a1628);"><div class="video-link-play">▶</div></div>
+                <div class="video-link-info">
+                    <div class="video-link-badge">Módulo 01 • Vídeo Complementar</div>
+                    <h4>Introdução ao Gerenciamento de Projetos</h4>
+                    <p>Conceitos fundamentais sobre o que é gestão de projetos, sua importância no desenvolvimento de software e os pilares que sustentam o sucesso.</p>
+                    <span class="video-link-cta">Assistir no YouTube →</span>
                 </div>
-                <div class="nav-progress">
-                    <p class="nav-progress-text">Progresso da leitura</p>
-                    <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-                        <div class="progress-fill" id="navProgressBar" style="width: 0%;"></div>
+            </a>
+            <div class="content-block">
+                <h3><span class="icon">💭</span> Por Que Gerenciar Projetos de Software?</h3>
+                <p>Para desenvolver uma aplicação, você precisa definir quem definirá as funcionalidades, qual banco de dados será adotado, quando deverá ser concluído, entre outros. Considere estas questões:</p>
+                <ol class="numbered-list">
+                    <li>Consigo definir sozinho todas as funcionalidades da aplicação?</li>
+                    <li>As funcionalidades que estou imaginando hoje são importantes para todos que vão utilizar o software?</li>
+                    <li>Em quantas horas/dias consigo definir todas as funcionalidades dessa aplicação?</li>
+                    <li>Posso definir algumas funcionalidades e aprimorá-las ao longo do projeto?</li>
+                    <li>Se eu começar com uma linguagem, a aplicação vai atender a todas as necessidades futuras?</li>
+                </ol>
+            </div>
+            <div class="quote-box">
+                <p class="quote-text">"O gerente de projetos do futuro deverá ser responsável por concluir o projeto no prazo, no orçamento e, também, se responsabilizar pelo retorno financeiro."</p>
+                <p class="quote-author">— <strong>Harry Kerzner</strong> (2020)</p>
+            </div>
+            <div class="content-block">
+                <h3><span class="icon">🔺</span> Triângulo de Talentos do PMI®</h3>
+                <p>Segundo o PMI®, o profissional deve possuir três talentos fundamentais:</p>
+                <div class="diagram-container">
+                    <svg viewBox="0 0 500 420" width="500" height="420" role="img" aria-label="Triângulo de Talentos do PMI">
+                        <polygon points="250,30 50,380 450,380" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"/>
+                        <g style="cursor:pointer" onmouseover="this.querySelector('rect').style.fill='rgba(59,130,246,0.2)'" onmouseout="this.querySelector('rect').style.fill='rgba(59,130,246,0.1)'">
+                            <rect x="150" y="40" width="200" height="100" rx="15" fill="rgba(59,130,246,0.1)" stroke="#3b82f6" stroke-width="2"/>
+                            <text x="250" y="75" text-anchor="middle" fill="#60a5fa" font-size="14" font-weight="bold">TÉCNICAS DE GESTÃO</text>
+                            <text x="250" y="95" text-anchor="middle" fill="#94a3b8" font-size="11">Boas experiências em</text>
+                            <text x="250" y="112" text-anchor="middle" fill="#94a3b8" font-size="11">projetos anteriores</text>
+                            <text x="250" y="130" text-anchor="middle" fill="#3b82f6" font-size="22">⚙️</text>
+                        </g>
+                        <g style="cursor:pointer" onmouseover="this.querySelector('rect').style.fill='rgba(139,92,246,0.2)'" onmouseout="this.querySelector('rect').style.fill='rgba(139,92,246,0.1)'">
+                            <rect x="30" y="240" width="200" height="100" rx="15" fill="rgba(139,92,246,0.1)" stroke="#8b5cf6" stroke-width="2"/>
+                            <text x="130" y="275" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="bold">LIDERANÇA</text>
+                            <text x="130" y="295" text-anchor="middle" fill="#94a3b8" font-size="11">Comportamental, relação</text>
+                            <text x="130" y="312" text-anchor="middle" fill="#94a3b8" font-size="11">entre pessoas e eficiência</text>
+                            <text x="130" y="330" text-anchor="middle" fill="#8b5cf6" font-size="22">👥</text>
+                        </g>
+                        <g style="cursor:pointer" onmouseover="this.querySelector('rect').style.fill='rgba(16,185,129,0.2)'" onmouseout="this.querySelector('rect').style.fill='rgba(16,185,129,0.1)'">
+                            <rect x="270" y="240" width="200" height="100" rx="15" fill="rgba(16,185,129,0.1)" stroke="#10b981" stroke-width="2"/>
+                            <text x="370" y="275" text-anchor="middle" fill="#34d399" font-size="14" font-weight="bold">GESTÃO ESTRATÉGICA</text>
+                            <text x="370" y="295" text-anchor="middle" fill="#94a3b8" font-size="11">Alinhamento com</text>
+                            <text x="370" y="312" text-anchor="middle" fill="#94a3b8" font-size="11">necessidades e negócios</text>
+                            <text x="370" y="330" text-anchor="middle" fill="#10b981" font-size="22">📊</text>
+                        </g>
+                        <circle cx="250" cy="220" r="35" fill="var(--bg-dark)" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+                        <text x="250" y="216" text-anchor="middle" fill="#f1f5f9" font-size="11" font-weight="bold">TALENTOS</text>
+                        <text x="250" y="232" text-anchor="middle" fill="#94a3b8" font-size="10">PMI®</text>
+                    </svg>
+                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 1rem;">Fonte: Adaptado de Camargo (2019, p. 19)</p>
+                </div>
+            </div>
+            <div class="highlight-box info"><div class="highlight-box-title">💡 Dica do Professor</div><p>Aproveite a sua experiência para aumentar as competências. Quando você tem referências anteriores, o aprendizado será maior e você compreenderá como novas técnicas podem ser incorporadas às metodologias tradicionais.</p></div>
+        </section>
+
+        <!-- MÓDULO 02 -->
+        <section id="equipe">
+            <div class="section-header">
+                <div class="section-label">Módulo 02</div>
+                <h2 class="section-title">Equipe do Projeto e Matriz de Responsabilidades</h2>
+                <p class="section-desc">As ações no desenvolvimento são realizadas por pessoas. Aprenda a identificar papéis e distribuir responsabilidades de forma eficaz.</p>
+            </div>
+            <div class="content-block">
+                <h3><span class="icon">👥</span> Fatores Humanos no Projeto</h3>
+                <p>Cada pessoa tem suas particularidades: apetites, aspirações, objetivos, relacionamentos, temperamentos e caráter. A gestão de stakeholders equilibra três fatores:</p>
+                <div class="grid-3" style="margin-top: 1.5rem;">
+                    <div class="card"><div class="card-icon blue">👑</div><h4>Autoridade</h4><p>Definida pela posição que a pessoa ocupa na organização e pelo poder que lhe é conferido na condução das atividades.</p></div>
+                    <div class="card"><div class="card-icon purple">💬</div><h4>Comunicação</h4><p>Recursos e mecanismos para que as informações fluam e as decisões possam ser tomadas na organização.</p></div>
+                    <div class="card"><div class="card-icon green">📋</div><h4>Atividade</h4><p>Como é feita a divisão do trabalho, sua abrangência, quantidade, forma de condução e sequência.</p></div>
+                </div>
+            </div>
+            <div class="content-block">
+                <h3><span class="icon">📊</span> Matriz de Habilidade e Responsabilidade</h3>
+                <p>A partir da matriz elaborada, todas as escolhas terão grandes chances de acerto.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Nome</th><th colspan="3">Habilidades Técnicas</th><th colspan="3">Habilidades Interpessoais</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Manoel P.</strong></td><td><span class="badge badge-blue">Eng. Civil</span></td><td><span class="badge badge-blue">Web Design</span></td><td></td><td><span class="badge badge-purple">Automotivado</span></td><td></td><td></td></tr>
+                            <tr><td><strong>Ana Silva</strong></td><td></td><td><span class="badge badge-blue">Web Design</span></td><td></td><td></td><td><span class="badge badge-purple">Criativa</span></td><td><span class="badge badge-purple">Agregadora</span></td></tr>
+                            <tr><td><strong>Carlos M.</strong></td><td><span class="badge badge-blue">Programação</span></td><td><span class="badge badge-blue">Banco Dados</span></td><td></td><td><span class="badge badge-purple">Líder</span></td><td></td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Fonte: Adaptada de Menezes (2018, p. 118)</p>
+            </div>
+        </section>
+
+        <!-- MÓDULO 03 -->
+        <section id="conflitos">
+            <div class="section-header">
+                <div class="section-label">Módulo 03</div>
+                <h2 class="section-title">Problemas e Conflitos no Projeto</h2>
+                <p class="section-desc">Nunca pense que problemas não existirão! Aprenda a identificar e resolver situações adversas rapidamente.</p>
+            </div>
+            <div class="highlight-box warning"><div class="highlight-box-title">⚠️ Atenção</div><p>As consequências de um conflito são imprevisíveis quando não se sabe a causa. Um problema pequeno, quando não solucionado, poderá crescer até causar a <strong>suspensão do projeto inteiro</strong>.</p></div>
+            <div class="content-block">
+                <h3><span class="icon">🔄</span> Fluxo Básico para Resolver Conflitos</h3>
+                <div class="flow-diagram">
+                    <div class="flow-step" style="border-color: var(--primary);"><div class="flow-step-icon">🔍</div><div class="flow-step-title">1. Identificar</div><div class="flow-step-desc">Mapear sintomas</div></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step" style="border-color: var(--amber);"><div class="flow-step-icon">🔬</div><div class="flow-step-title">2. Diagnosticar</div><div class="flow-step-desc">Causa raiz</div></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step" style="border-color: var(--secondary);"><div class="flow-step-icon">💡</div><div class="flow-step-title">3. Avaliar</div><div class="flow-step-desc">Alternativas</div></div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step" style="border-color: var(--emerald);"><div class="flow-step-icon">✅</div><div class="flow-step-title">4. Aplicar</div><div class="flow-step-desc">Registrar lições</div></div>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: -1rem;">Fonte: Elaborada pelo autor</p>
+            </div>
+            <div class="content-block">
+                <h3><span class="icon">📝</span> Lições Aprendidas</h3>
+                <p>Segundo Cavalcanti (2016, p. 215), a "alimentação de uma base histórica" é fundamental. As metodologias que colaboram para a "correção" de percurso são as <strong>incrementais ou evolutivas</strong>, que possuem gatilhos de avaliação.</p>
+            </div>
+        </section>
+
+        <!-- MÓDULO 04 -->
+        <section id="ciclo-vida">
+            <div class="section-header">
+                <div class="section-label">Módulo 04</div>
+                <h2 class="section-title">Ciclo de Vida do Projeto de Software</h2>
+                <p class="section-desc">Existem diferentes abordagens para estruturar o desenvolvimento. Conheça os tipos e saiba quando aplicar cada um.</p>
+            </div>
+            <a href="https://www.youtube.com/watch?v=eIwFQK3iORU" target="_blank" rel="noopener noreferrer" class="video-link-card" aria-label="Assistir vídeo: Ciclo de Vida do Projeto">
+                <div class="video-link-thumbnail" style="background: linear-gradient(135deg, #2d1b4e, #0f0a1a);"><div class="video-link-play">▶</div></div>
+                <div class="video-link-info">
+                    <div class="video-link-badge">Módulo 04 • Vídeo Complementar</div>
+                    <h4>Ciclo de Vida do Projeto de Software</h4>
+                    <p>Entenda as fases do ciclo de vida clássico e as diferenças entre os modelos preditivo e adaptativo.</p>
+                    <span class="video-link-cta">Assistir no YouTube →</span>
+                </div>
+            </a>
+            <div class="content-block">
+                <h3><span class="icon">🔄</span> Ciclo de Vida Clássico</h3>
+                <p>Assim como numa receita de cozinha, em projeto de software é obrigatório ter a descrição de tarefas em uma sequência: Iniciação, Planejamento, Execução e Finalização.</p>
+                <div class="diagram-container">
+                    <svg viewBox="0 0 700 150" width="700" height="150" role="img" aria-label="Ciclo de Vida Clássico">
+                        <rect x="20" y="30" width="150" height="90" rx="12" fill="rgba(59,130,246,0.15)" stroke="#3b82f6" stroke-width="2"/>
+                        <text x="95" y="65" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="bold">INICIAÇÃO</text>
+                        <text x="95" y="85" text-anchor="middle" fill="#94a3b8" font-size="10">Definição do escopo</text>
+                        <path d="M175 75 L215 75" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+                        <rect x="220" y="30" width="150" height="90" rx="12" fill="rgba(139,92,246,0.15)" stroke="#8b5cf6" stroke-width="2"/>
+                        <text x="295" y="65" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="bold">PLANEJAMENTO</text>
+                        <text x="295" y="85" text-anchor="middle" fill="#94a3b8" font-size="10">Detalhamento</text>
+                        <path d="M375 75 L415 75" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+                        <rect x="420" y="30" width="150" height="90" rx="12" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="2"/>
+                        <text x="495" y="65" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="bold">EXECUÇÃO</text>
+                        <text x="495" y="85" text-anchor="middle" fill="#94a3b8" font-size="10">Construção</text>
+                        <path d="M575 75 L615 75" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+                        <rect x="620" y="30" width="60" height="90" rx="12" fill="rgba(16,185,129,0.15)" stroke="#10b981" stroke-width="2"/>
+                        <text x="650" y="65" text-anchor="middle" fill="#34d399" font-size="11" font-weight="bold">FINALI-</text>
+                        <text x="650" y="80" text-anchor="middle" fill="#34d399" font-size="11" font-weight="bold">ZAÇÃO</text>
+                        <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker></defs>
+                    </svg>
+                </div>
+            </div>
+            <div class="tabs-container">
+                <div class="tabs-header">
+                    <button class="tab-btn active" onclick="switchTab('preditivo', this)">Preditivo</button>
+                    <button class="tab-btn" onclick="switchTab('incremental', this)">Incremental</button>
+                    <button class="tab-btn" onclick="switchTab('iterativo', this)">Iterativo</button>
+                    <button class="tab-btn" onclick="switchTab('adaptativo', this)">Adaptativo (Ágil)</button>
+                </div>
+                <div id="tab-preditivo" class="tab-content active">
+                    <div class="content-block">
+                        <h3><span class="icon">🌊</span> Ciclo de Vida Preditivo (Waterfall)</h3>
+                        <p>Caracteriza-se pela execução de <strong>todas as tarefas planejadas para cada fase</strong> antes de passar para a próxima. Entrega única no final.</p>
+                        <div class="grid-2" style="margin-top: 1.5rem;">
+                            <div class="highlight-box success"><div class="highlight-box-title">✅ Quando Usar</div><p>Requisitos claros e estáveis. O usuário pode aguardar a entrega completa.</p></div>
+                            <div class="highlight-box danger"><div class="highlight-box-title">❌ Limitações</div><p>Baixo grau de mudanças. Dificuldade de adaptação a novos requisitos.</p></div>
+                        </div>
                     </div>
                 </div>
-            </nav>
-
-            <!-- Sections -->
-            <div class="sections">
-                <!-- Intro Section -->
-                <div class="section" id="intro">
-                    <button class="section-header" onclick="toggleSection('intro')" aria-expanded="true" aria-controls="intro-content">
-                        <span>🎯 Bem-vindo ao MIT App Inventor</span>
-                        <svg class="chevron rotated" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </button>
-                    <div class="section-content active space-y-6" id="intro-content">
-                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663028663784/h7qUzHzaFxXEGWrXP4vNyN/capa_ebook_c60d4f6e.png" alt="Capa do Ebook MIT App Inventor mostrando o logotipo da plataforma">
-                        <p class="text-lg text-gray-700">
-                            Este ebook é seu guia introdutório ao <strong>MIT App Inventor</strong>, uma ferramenta revolucionária que torna o desenvolvimento de aplicativos móveis acessível a todos. Sem necessidade de escrever código complexo, você aprenderá a criar aplicativos funcionais usando programação visual em blocos.
-                        </p>
-                        <div class="bg-blue-50">
-                            <p class="text-blue-900 mb-2">
-                                <strong>🎓 Objetivo:</strong> Prepare-se para a atividade prática entendendo os conceitos fundamentais do MIT App Inventor, seus recursos, vantagens e limitações.
-                            </p>
-                            <p class="text-blue-900">
-                                <strong>⏱️ Tempo de leitura:</strong> Aproximadamente 30-45 minutos
-                            </p>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="8" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width: 8%;"></div></div>
+                <div id="tab-incremental" class="tab-content">
+                    <div class="content-block">
+                        <h3><span class="icon">📦</span> Ciclo de Vida Incremental</h3>
+                        <p>Planeja o desenvolvimento em <strong>blocos</strong> e permite que o cliente usufrua do sistema à medida que as entregas ocorram. O projeto é concluído quando todos os incrementos forem entregues.</p>
+                        <div class="highlight-box success" style="margin-top: 1rem;"><div class="highlight-box-title">✅ Vantagens</div><p>Entregas frequentes de valor. Baixo grau de mudanças de requisitos.</p></div>
                     </div>
                 </div>
-
-                <!-- What Section -->
-                <div class="section" id="what">
-                    <button class="section-header" onclick="toggleSection('what')" aria-expanded="false" aria-controls="what-content">
-                        <span>1️⃣ O que é o MIT App Inventor?</span>
-                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </button>
-                    <div class="section-content space-y-6" id="what-content">
-                        <div>
-                            <h3 class="text-2xl text-gray-900 mb-4">Definição e Características Principais</h3>
-                            <p class="text-gray-700 mb-4">
-                                O MIT App Inventor é uma plataforma de desenvolvimento de aplicativos visuais, <strong>gratuita e de código aberto</strong>, mantida pelo Massachusetts Institute of Technology. Sua principal característica é a <strong>programação em blocos</strong>, que permite montar a lógica do aplicativo arrastando e soltando blocos coloridos, como um quebra-cabeça.
-                            </p>
-                            <div class="bg-orange-50">
-                                <h4 class="text-orange-900 mb-3">✨ Características Principais:</h4>
-                                <ul class="text-gray-700 space-y-2">
-                                    <li>✓ <strong>Programação Visual em Blocos:</strong> Substitui código por blocos gráficos intuitivos</li>
-                                    <li>✓ <strong>Ambiente Baseado na Web:</strong> Sem instalação complexa, funciona no navegador</li>
-                                    <li>✓ <strong>Aplicativos para Android e iOS:</strong> Desenvolva para múltiplas plataformas</li>
-                                    <li>✓ <strong>Foco Educacional:</strong> Projetado para ensinar programação e pensamento computacional</li>
-                                    <li>✓ <strong>Comunidade Ativa:</strong> Milhares de usuários compartilhando projetos e tutoriais</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="mt-6">
-                            <h3 class="text-2xl text-gray-900 mb-4">Por que MIT App Inventor?</h3>
-                            <div class="grid-2">
-                                <div class="border-l-4 border-l-blue pl-4">
-                                    <h4 class="text-blue-900 mb-2 font-bold">👨‍🎓 Para Iniciantes</h4>
-                                    <p class="text-gray-700 text-sm">Remove a barreira da sintaxe complexa, permitindo foco na lógica e conceitos fundamentais de programação.</p>
-                                </div>
-                                <div class="border-l-4 border-l-orange pl-4">
-                                    <h4 class="text-orange-900 mb-2 font-bold">👨‍🏫 Para Educadores</h4>
-                                    <p class="text-gray-700 text-sm">Ferramenta perfeita para ensinar programação de forma prática, divertida e engajante.</p>
-                                </div>
-                                <div class="border-l-4 border-l-blue pl-4">
-                                    <h4 class="text-blue-900 mb-2 font-bold">⚡ Para Prototipagem</h4>
-                                    <p class="text-gray-700 text-sm">Desenvolva ideias rapidamente sem investimento em ferramentas caras ou configurações complexas.</p>
-                                </div>
-                                <div class="border-l-4 border-l-orange pl-4">
-                                    <h4 class="text-orange-900 mb-2 font-bold">💰 Gratuito e Aberto</h4>
-                                    <p class="text-gray-700 text-sm">Código aberto, sem custos de licença, comunidade ativa e suporte contínuo.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-gray-50">
-                            <h4 class="text-gray-900 mb-3 font-bold">📹 Assista um vídeo introdutório:</h4>
-                            <a href="https://www.youtube.com/watch?v=BT4YihNXiYw" target="_blank" rel="noopener noreferrer" class="btn btn-orange">
-                                ▶ Assista no YouTube (5 min)
-                            </a>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width: 15%;"></div></div>
+                <div id="tab-iterativo" class="tab-content">
+                    <div class="content-block">
+                        <h3><span class="icon">🔁</span> Ciclo de Vida Iterativo</h3>
+                        <p>Exige <strong>precisão para regras de negócios altamente complexas</strong>. A prática da <strong>prototipação</strong> é bastante utilizada. Alto grau de mudanças, porém com baixa frequência de entrega (foco no refinamento).</p>
                     </div>
                 </div>
-
-                <!-- Resources Section -->
-                <div class="section" id="resources">
-                    <button class="section-header" onclick="toggleSection('resources')" aria-expanded="false" aria-controls="resources-content">
-                        <span>2️⃣ Recursos Principais da Plataforma</span>
-                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </button>
-                    <div class="section-content space-y-6" id="resources-content">
-                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663028663784/h7qUzHzaFxXEGWrXP4vNyN/infografico_componentes_44c0c870.png" alt="Infográfico mostrando os principais componentes do MIT App Inventor">
-
-                        <div class="mt-6">
-                            <h3 class="text-2xl text-gray-900 mb-6">O MIT App Inventor é dividido em duas partes principais:</h3>
-
-                            <div class="space-y-6">
-                                <div>
-                                    <h4 class="text-xl text-blue-900 mb-3 font-bold">🎨 Designer (Interface do Usuário)</h4>
-                                    <p class="text-gray-700 mb-4">
-                                        No Designer, você cria a interface visual do seu aplicativo. É aqui que você arrasta e solta componentes como botões, caixas de texto, imagens, rótulos e muito mais, organizando-os na tela do seu aplicativo de forma intuitiva.
-                                    </p>
-                                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663028663784/h7qUzHzaFxXEGWrXP4vNyN/tela_designer-kKQj2ZPwC8Avi7c4Mr8Ne2.png" alt="Tela do Designer do MIT App Inventor mostrando a paleta de componentes">
-                                </div>
-
-                                <div>
-                                    <h4 class="text-xl text-orange-900 mb-3 font-bold">⚙️ Editor de Blocos (Lógica de Programação)</h4>
-                                    <p class="text-gray-700 mb-4">
-                                        O Editor de Blocos é onde você define o comportamento do seu aplicativo. Aqui, você usa blocos de programação para criar a lógica, respondendo a eventos e executando ações de forma visual e intuitiva.
-                                    </p>
-                                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663028663784/h7qUzHzaFxXEGWrXP4vNyN/tela_blocos-7oB8UYdTyDYR5u6NV5e7rm.png" alt="Tela do Editor de Blocos mostrando blocos de programação visual">
-                                </div>
+                <div id="tab-adaptativo" class="tab-content">
+                    <div class="content-block">
+                        <h3><span class="icon">⚡</span> Ciclo de Vida Adaptativo (Ágil/Scrum)</h3>
+                        <p>União dos métodos iterativos e incrementais. Responde dinamicamente a mudanças e entrega pequenos incrementos em sprints curtas (1 a 4 semanas).</p>
+                        <a href="https://www.youtube.com/watch?v=Z9Qb5pNkOY0" target="_blank" rel="noopener noreferrer" class="video-link-card" aria-label="Assistir vídeo: Scrum Framework">
+                            <div class="video-link-thumbnail" style="background: linear-gradient(135deg, #1b3a2d, #0a1a14);"><div class="video-link-play">▶</div></div>
+                            <div class="video-link-info">
+                                <div class="video-link-badge">Ciclo Adaptativo • Vídeo</div>
+                                <h4>Scrum Framework Explicado</h4>
+                                <p>Entenda o framework ágil mais utilizado: papéis, eventos e artefatos.</p>
+                                <span class="video-link-cta">Assistir no YouTube →</span>
                             </div>
-                        </div>
-
-                        <div class="bg-gray-50">
-                            <h4 class="text-gray-900 mb-3 font-bold">📚 Saiba mais sobre os blocos:</h4>
-                            <a href="https://appinventor.mit.edu/explore/understanding-blocks" target="_blank" rel="noopener noreferrer" class="btn btn-blue">
-                                Documentação Oficial
-                            </a>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width: 25%;"></div></div>
-                    </div>
-                </div>
-
-                <!-- Components Section -->
-                <div class="section" id="components">
-                    <button class="section-header" onclick="toggleSection('components')" aria-expanded="false" aria-controls="components-content">
-                        <span>3️⃣ Componentes Disponíveis</span>
-                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </button>
-                    <div class="section-content space-y-6" id="components-content">
-                        <p class="text-gray-700">Os componentes são os blocos de construção da interface do seu aplicativo. Cada componente tem propriedades e eventos que você pode controlar.</p>
-
-                        <div class="grid-3">
-                            <div class="card">
-                                <h5 class="text-blue-900 mb-3 font-bold">🖱️ Interface</h5>
-                                <ul class="text-gray-700 text-sm space-y-1">
-                                    <li>• Botão (Button)</li>
-                                    <li>• Caixa de Texto (TextBox)</li>
-                                    <li>• Rótulo (Label)</li>
-                                    <li>• Imagem (Image)</li>
-                                    <li>• Caixa de Seleção</li>
-                                    <li>• Slider</li>
-                                </ul>
-                            </div>
-
-                            <div class="card">
-                                <h5 class="text-orange-900 mb-3 font-bold">📐 Layout</h5>
-                                <ul class="text-gray-700 text-sm space-y-1">
-                                    <li>• Arranjo Horizontal</li>
-                                    <li>• Arranjo Vertical</li>
-                                    <li>• Tela (Screen)</li>
-                                    <li>• Painel de Rolagem</li>
-                                </ul>
-                            </div>
-
-                            <div class="card">
-                                <h5 class="text-blue-900 mb-3 font-bold">🎬 Mídia</h5>
-                                <ul class="text-gray-700 text-sm space-y-1">
-                                    <li>• Câmera</li>
-                                    <li>• Reprodutor de Áudio</li>
-                                    <li>• Gravador de Som</li>
-                                    <li>• Vídeo</li>
-                                </ul>
-                            </div>
-
-                            <div class="card">
-                                <h5 class="text-orange-900 mb-3 font-bold">📍 Sensores</h5>
-                                <ul class="text-gray-700 text-sm space-y-1">
-                                    <li>• Acelerômetro</li>
-                                    <li>• GPS</li>
-                                    <li>• Relógio (Clock)</li>
-                                    <li>• Sensor de Proximidade</li>
-                                </ul>
-                            </div>
-
-                            <div class="card">
-                                <h5 class="text-blue-900 mb-3 font-bold">🌐 Conectividade</h5>
-                                <ul class="text-gray-700 text-sm space-y-1">
-                                    <li>• Bluetooth</li>
-                                    <li>• Web (APIs)</li>
-                                    <li>• FTP</li>
-                                </ul>
-                            </div>
-
-                            <div class="card">
-                                <h5 class="text-orange-900 mb-3 font-bold">💾 Armazenamento</h5>
-                                <ul class="text-gray-700 text-sm space-y-1">
-                                    <li>• TinyDB</li>
-                                    <li>• CloudDB</li>
-                                    <li>• Arquivo</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width: 35%;"></div></div>
-                    </div>
-                </div>
-
-                <!-- Blocks Section -->
-                <div class="section" id="blocks">
-                    <button class="section-header" onclick="toggleSection('blocks')" aria-expanded="false" aria-controls="blocks-content">
-                        <span>4️⃣ Blocos de Programação</span>
-                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </button>
-                    <div class="section-content space-y-6" id="blocks-content">
-                        <p class="text-gray-700">Os blocos são as ferramentas de programação visual. Cada bloco representa uma ação ou lógica que seu aplicativo pode executar.</p>
-
-                        <div style="overflow-x: auto;">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th scope="col">Tipo de Bloco</th>
-                                        <th scope="col">Descrição</th>
-                                        <th scope="col">Exemplo</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td><strong>Eventos</strong></td>
-                                        <td>Detectam ações do usuário</td>
-                                        <td>quando Botão.Clicar</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Comandos</strong></td>
-                                        <td>Executam ações</td>
-                                        <td>definir Componente.Propriedade</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Controle</strong></td>
-                                        <td>Lógica condicional</td>
-                                        <td>se...então...senão</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Loops</strong></td>
-                                        <td>Repetição de ações</td>
-                                        <td>para cada item em lista</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Lógica</strong></td>
-                                        <td>Comparações booleanas</td>
-                                        <td>e, ou, não</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Matemática</strong></td>
-                                        <td>Operações numéricas</td>
-                                        <td>+, -, *, /, resto</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Texto</strong></td>
-                                        <td>Manipulação de strings</td>
-                                        <td>juntar, comprimento</td>
-                                    </tr>
-                                    <tr>
-                                        <td><strong>Variáveis</strong></td>
-                                        <td>Armazenar dados</td>
-                                        <td>definir variável para</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width: 45%;"></div></div>
-                    </div>
-                </div>
-
-                <!-- Types Section -->
-                <div class="section" id="types">
-                    <button class="section-header" onclick="toggleSection('types')" aria-expanded="false" aria-controls="types-content">
-                        <span>5️⃣ Tipos de Aplicativos</span>
-                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </button>
-                    <div class="section-content space-y-6" id="types-content">
-                        <p class="text-lg text-gray-700">
-                            O MIT App Inventor é versátil e ideal para desenvolver uma ampla gama de aplicativos, especialmente aqueles com foco educacional, utilitário ou de prototipagem rápida.
-                        </p>
-
-                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663028663784/h7qUzHzaFxXEGWrXP4vNyN/exemplos_aplicativos-HXGoWmxgatiZ6gTcbswmNM.png" alt="Exemplos de aplicativos que podem ser criados com MIT App Inventor">
-
-                        <div class="grid-2">
-                            <div class="bg-gradient-blue">
-                                <h4 class="text-blue-900 mb-3 font-bold text-xl">📚 Educacionais</h4>
-                                <ul class="text-gray-700 text-sm space-y-2">
-                                    <li>• Jogos de perguntas e respostas</li>
-                                    <li>• Flashcards interativos</li>
-                                    <li>• Calculadoras personalizadas</li>
-                                    <li>• Aplicativos para aprender idiomas</li>
-                                    <li>• Simuladores científicos</li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-gradient-orange">
-                                <h4 class="text-orange-900 mb-3 font-bold text-xl">🛠️ Utilitários</h4>
-                                <ul class="text-gray-700 text-sm space-y-2">
-                                    <li>• Listas de tarefas</li>
-                                    <li>• Agendas simples</li>
-                                    <li>• Conversores de unidades</li>
-                                    <li>• Controle orçamentário</li>
-                                    <li>• Rastreadores de saúde</li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-gradient-blue">
-                                <h4 class="text-blue-900 mb-3 font-bold text-xl">📍 Baseados em Sensores</h4>
-                                <ul class="text-gray-700 text-sm space-y-2">
-                                    <li>• Aplicativos com GPS</li>
-                                    <li>• Jogos com movimento</li>
-                                    <li>• Detectores de proximidade</li>
-                                    <li>• Rastreadores de atividade</li>
-                                    <li>• Bússolas digitais</li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-gradient-orange">
-                                <h4 class="text-orange-900 mb-3 font-bold text-xl">🌐 Com Conectividade</h4>
-                                <ul class="text-gray-700 text-sm space-y-2">
-                                    <li>• Integração com APIs</li>
-                                    <li>• Previsão do tempo</li>
-                                    <li>• Redes sociais simples</li>
-                                    <li>• Sincronização em nuvem</li>
-                                    <li>• Controle de IoT</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="bg-gray-50">
-                            <h4 class="text-gray-900 mb-3 font-bold">💡 Exemplos de Projetos Reais:</h4>
-                            <p class="text-gray-700 mb-4">
-                                Confira a galeria oficial de projetos criados com MIT App Inventor para inspiração:
-                            </p>
-                            <a href="https://appinventor.mit.edu/explore/ai2/tutorials" target="_blank" rel="noopener noreferrer" class="btn btn-orange">
-                                Ver Tutoriais e Exemplos
-                            </a>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width: 55%;"></div></div>
-                    </div>
-                </div>
-
-                <!-- Comparison Section -->
-                <div class="section" id="comparison">
-                    <button class="section-header" onclick="toggleSection('comparison')" aria-expanded="false" aria-controls="comparison-content">
-                        <span>6️⃣ MIT App Inventor vs. Linguagens Tradicionais</span>
-                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </button>
-                    <div class="section-content space-y-6" id="comparison-content">
-                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663028663784/h7qUzHzaFxXEGWrXP4vNyN/comparativo_programacao_f9d0bd1e.png" alt="Comparativo visual entre programação tradicional e MIT App Inventor">
-
-                        <div class="mt-6">
-                            <h3 class="text-2xl text-gray-900 mb-6">Vantagens do MIT App Inventor</h3>
-                            
-                            <div style="overflow-x: auto;">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">Característica</th>
-                                            <th scope="col" style="color: #1e3a8a;">MIT App Inventor</th>
-                                            <th scope="col" style="color: #92400e;">Java, Kotlin, Flutter</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td><strong>Curva de Aprendizagem</strong></td>
-                                            <td class="text-blue-900">Muito baixa (dias)</td>
-                                            <td class="text-gray-700">Alta (semanas)</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Velocidade de Desenvolvimento</strong></td>
-                                            <td class="text-blue-900">Muito rápida</td>
-                                            <td class="text-gray-700">Mais lenta</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Programação</strong></td>
-                                            <td class="text-blue-900">Visual em blocos</td>
-                                            <td class="text-gray-700">Texto com sintaxe</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Depuração</strong></td>
-                                            <td class="text-blue-900">Simples e visual</td>
-                                            <td class="text-gray-700">Complexa</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Instalação</strong></td>
-                                            <td class="text-blue-900">Nenhuma (web)</td>
-                                            <td class="text-gray-700">Complexa</td>
-                                        </tr>
-                                        <tr>
-                                            <td><strong>Custo</strong></td>
-                                            <td class="text-blue-900">Totalmente gratuito</td>
-                                            <td class="text-gray-700">Gratuito</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <div class="bg-blue-50">
-                            <h4 class="text-blue-900 mb-2 font-bold">💡 Quando usar MIT App Inventor?</h4>
-                            <ul class="text-gray-700 text-sm space-y-2">
-                                <li>✓ Aprendendo programação pela primeira vez</li>
-                                <li>✓ Prototipando ideias rapidamente</li>
-                                <li>✓ Criando aplicativos educacionais</li>
-                                <li>✓ Desenvolvendo MVPs</li>
-                                <li>✓ Ensinando conceitos de programação</li>
-                            </ul>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width: 65%;"></div></div>
-                    </div>
-                </div>
-
-                <!-- Limitations Section -->
-                <div class="section" id="limitations">
-                    <button class="section-header" onclick="toggleSection('limitations')" aria-expanded="false" aria-controls="limitations-content">
-                        <span>7️⃣ Limitações do MIT App Inventor</span>
-                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </button>
-                    <div class="section-content space-y-6" id="limitations-content">
-                        <p class="text-lg text-gray-700">
-                            Apesar de suas muitas vantagens, o MIT App Inventor possui algumas limitações que o tornam menos adequado para certos tipos de projetos.
-                        </p>
-
-                        <div class="space-y-4">
-                            <div class="border-l-4 border-l-red pl-4 py-2">
-                                <h4 class="text-gray-900 mb-2 font-bold">🔴 Complexidade de Aplicativos</h4>
-                                <p class="text-gray-700 text-sm">
-                                    Não é ideal para aplicativos muito complexos, com gráficos avançados, animações sofisticadas ou grande volume de dados e lógica de negócios intrincada.
-                                </p>
-                            </div>
-
-                            <div class="border-l-4 border-l-red pl-4 py-2">
-                                <h4 class="text-gray-900 mb-2 font-bold">🎨 Personalização da Interface</h4>
-                                <p class="text-gray-700 text-sm">
-                                    Embora ofereça boa flexibilidade, a personalização visual pode ser limitada em comparação com o controle pixel a pixel oferecido por linguagens nativas.
-                                </p>
-                            </div>
-
-                            <div class="border-l-4 border-l-red pl-4 py-2">
-                                <h4 class="text-gray-900 mb-2 font-bold">⚡ Desempenho</h4>
-                                <p class="text-gray-700 text-sm">
-                                    Para aplicativos que exigem alto desempenho ou processamento intensivo, pode não ser a melhor escolha devido à camada de abstração dos blocos.
-                                </p>
-                            </div>
-
-                            <div class="border-l-4 border-l-red pl-4 py-2">
-                                <h4 class="text-gray-900 mb-2 font-bold">🔌 Acesso a APIs Nativas Avançadas</h4>
-                                <p class="text-gray-700 text-sm">
-                                    O acesso a algumas APIs e funcionalidades muito específicas do sistema operacional pode ser limitado ou exigir extensões complexas.
-                                </p>
-                            </div>
-
-                            <div class="border-l-4 border-l-red pl-4 py-2">
-                                <h4 class="text-gray-900 mb-2 font-bold">📈 Escalabilidade</h4>
-                                <p class="text-gray-700 text-sm">
-                                    Para projetos de grande escala ou que precisam ser mantidos por equipes de desenvolvedores, a abordagem visual pode se tornar um gargalo.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="bg-orange-50">
-                            <h4 class="text-orange-900 mb-3 font-bold">⚠️ Quando NÃO usar MIT App Inventor?</h4>
-                            <ul class="text-gray-700 text-sm space-y-2">
-                                <li>✗ Aplicativos comerciais de alta complexidade</li>
-                                <li>✗ Aplicativos que exigem otimização de desempenho extrema</li>
-                                <li>✗ Integração com APIs muito específicas ou proprietárias</li>
-                                <li>✗ Projetos que precisam de controle pixel-perfeito da interface</li>
-                                <li>✗ Aplicativos que serão mantidos por grandes equipes</li>
-                            </ul>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width: 75%;"></div></div>
-                    </div>
-                </div>
-
-                <!-- Getting Started Section -->
-                <div class="section" id="getting-started">
-                    <button class="section-header" onclick="toggleSection('getting-started')" aria-expanded="false" aria-controls="getting-started-content">
-                        <span>8️⃣ Começando com MIT App Inventor</span>
-                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </button>
-                    <div class="section-content space-y-6" id="getting-started-content">
-                        <img src="https://d2xsxph8kpxj0f.cloudfront.net/310419663028663784/h7qUzHzaFxXEGWrXP4vNyN/fluxo_desenvolvimento-ZyEoWURMguzyJmbTzbm8Jo.png" alt="Fluxo de desenvolvimento no MIT App Inventor">
-
-                        <h3 class="text-2xl text-gray-900 mb-4">Passo a Passo para Criar Seu Primeiro App</h3>
-
-                        <div class="space-y-4">
-                            <div class="bg-blue-50">
-                                <h4 class="text-blue-900 mb-2 font-bold">1️⃣ Acessar a Plataforma</h4>
-                                <ul class="text-gray-700 text-sm space-y-1">
-                                    <li>• Visite <a href="https://appinventor.mit.edu" target="_blank" rel="noopener noreferrer">appinventor.mit.edu</a></li>
-                                    <li>• Faça login com sua conta Google</li>
-                                    <li>• Clique em "Create Apps"</li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-orange-50">
-                                <h4 class="text-orange-900 mb-2 font-bold">2️⃣ Criar um Novo Projeto</h4>
-                                <ul class="text-gray-700 text-sm space-y-1">
-                                    <li>• Clique em "Start new project"</li>
-                                    <li>• Nomeie seu projeto com um nome significativo</li>
-                                    <li>• Escolha um ícone (opcional)</li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-blue-50">
-                                <h4 class="text-blue-900 mb-2 font-bold">3️⃣ Projetar a Interface</h4>
-                                <ul class="text-gray-700 text-sm space-y-1">
-                                    <li>• Arraste componentes do Designer para a tela</li>
-                                    <li>• Configure propriedades de cada componente</li>
-                                    <li>• Organize o layout usando arranjos</li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-orange-50">
-                                <h4 class="text-orange-900 mb-2 font-bold">4️⃣ Programar o Comportamento</h4>
-                                <ul class="text-gray-700 text-sm space-y-1">
-                                    <li>• Vá para o Editor de Blocos</li>
-                                    <li>• Defina eventos (quando algo acontece)</li>
-                                    <li>• Adicione ações (o que fazer)</li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-blue-50">
-                                <h4 class="text-blue-900 mb-2 font-bold">5️⃣ Testar o Aplicativo</h4>
-                                <ul class="text-gray-700 text-sm space-y-1">
-                                    <li>• Use o emulador ou conecte um dispositivo</li>
-                                    <li>• Clique em "Connect" e escolha a opção desejada</li>
-                                    <li>• Teste todas as funcionalidades</li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-orange-50">
-                                <h4 class="text-orange-900 mb-2 font-bold">6️⃣ Compilar e Distribuir</h4>
-                                <ul class="text-gray-700 text-sm space-y-1">
-                                    <li>• Clique em "Build"</li>
-                                    <li>• Escolha "App (provide QR code)" ou "App (save .apk)"</li>
-                                    <li>• Distribua o arquivo .apk</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width: 80%;"></div></div>
-                    </div>
-                </div>
-
-                <!-- Advanced Section -->
-                <div class="section" id="advanced">
-                    <button class="section-header" onclick="toggleSection('advanced')" aria-expanded="false" aria-controls="advanced-content">
-                        <span>9️⃣ Conceitos Avançados</span>
-                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </button>
-                    <div class="section-content space-y-6" id="advanced-content">
-                        <div class="grid-2">
-                            <div class="border-l-4 border-l-blue pl-4">
-                                <h4 class="text-blue-900 mb-3 font-bold">📋 Procedimentos e Funções</h4>
-                                <p class="text-gray-700 text-sm mb-3">
-                                    Procedimentos permitem reutilizar código e organizar melhor seu projeto. Você pode criar procedimentos com parâmetros e retorno de valores.
-                                </p>
-                                <div class="bg-blue-50">
-                                    <p class="text-gray-700 text-xs"><strong>Benefício:</strong> Código mais limpo e reutilizável</p>
-                                </div>
-                            </div>
-
-                            <div class="border-l-4 border-l-orange pl-4">
-                                <h4 class="text-orange-900 mb-3 font-bold">📊 Listas e Estruturas</h4>
-                                <p class="text-gray-700 text-sm mb-3">
-                                    Trabalhe com listas para armazenar múltiplos valores e processá-los em loops.
-                                </p>
-                                <div class="bg-orange-50">
-                                    <p class="text-gray-700 text-xs"><strong>Benefício:</strong> Gerenciar dados complexos</p>
-                                </div>
-                            </div>
-
-                            <div class="border-l-4 border-l-green pl-4">
-                                <h4 class="text-blue-900 mb-3 font-bold">💾 Persistência de Dados</h4>
-                                <p class="text-gray-700 text-sm mb-3">
-                                    Use TinyDB para armazenar dados que persistem entre execuções do aplicativo.
-                                </p>
-                                <div class="bg-gradient-blue">
-                                    <p class="text-gray-700 text-xs"><strong>Benefício:</strong> Dados salvos permanentemente</p>
-                                </div>
-                            </div>
-
-                            <div class="border-l-4 border-l-orange pl-4">
-                                <h4 class="text-orange-900 mb-3 font-bold">🌐 Integração com APIs</h4>
-                                <p class="text-gray-700 text-sm mb-3">
-                                    Faça requisições HTTP para buscar dados de serviços web e processar respostas JSON.
-                                </p>
-                                <div class="bg-orange-50">
-                                    <p class="text-gray-700 text-xs"><strong>Benefício:</strong> Dados em tempo real</p>
-                                </div>
-                            </div>
-
-                            <div class="border-l-4 border-l-blue pl-4">
-                                <h4 class="text-blue-900 mb-3 font-bold">📡 Comunicação Bluetooth</h4>
-                                <p class="text-gray-700 text-sm mb-3">
-                                    Comunique-se com dispositivos Bluetooth como sensores e atuadores.
-                                </p>
-                                <div class="bg-blue-50">
-                                    <p class="text-gray-700 text-xs"><strong>Benefício:</strong> Controlar dispositivos IoT</p>
-                                </div>
-                            </div>
-
-                            <div class="border-l-4 border-l-orange pl-4">
-                                <h4 class="text-orange-900 mb-3 font-bold">🎮 Jogos e Animações</h4>
-                                <p class="text-gray-700 text-sm mb-3">
-                                    Use Canvas para criar jogos simples com gráficos e animações.
-                                </p>
-                                <div class="bg-orange-50">
-                                    <p class="text-gray-700 text-xs"><strong>Benefício:</strong> Criar experiências interativas</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width: 85%;"></div></div>
-                    </div>
-                </div>
-
-                <!-- Best Practices Section -->
-                <div class="section" id="best-practices">
-                    <button class="section-header" onclick="toggleSection('best-practices')" aria-expanded="false" aria-controls="best-practices-content">
-                        <span>🔟 Boas Práticas de Desenvolvimento</span>
-                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </button>
-                    <div class="section-content space-y-6" id="best-practices-content">
-                        <div class="space-y-4">
-                            <div class="bg-blue-50">
-                                <h4 class="text-blue-900 mb-3 font-bold">🏗️ Organização do Código</h4>
-                                <ul class="text-gray-700 text-sm space-y-2">
-                                    <li>✓ Use nomes descritivos para variáveis e procedimentos</li>
-                                    <li>✓ Organize blocos em procedimentos reutilizáveis</li>
-                                    <li>✓ Comente seu código para facilitar compreensão</li>
-                                    <li>✓ Use indentação consistente</li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-orange-50">
-                                <h4 class="text-orange-900 mb-3 font-bold">🧪 Testes</h4>
-                                <ul class="text-gray-700 text-sm space-y-2">
-                                    <li>✓ Teste cada funcionalidade isoladamente</li>
-                                    <li>✓ Teste casos extremos e erros</li>
-                                    <li>✓ Peça feedback de outros usuários</li>
-                                    <li>✓ Documente bugs encontrados</li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-blue-50">
-                                <h4 class="text-blue-900 mb-3 font-bold">⚡ Performance</h4>
-                                <ul class="text-gray-700 text-sm space-y-2">
-                                    <li>✓ Minimize operações em loops</li>
-                                    <li>✓ Use variáveis locais quando possível</li>
-                                    <li>✓ Evite operações desnecessárias</li>
-                                    <li>✓ Otimize acesso a banco de dados</li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-orange-50">
-                                <h4 class="text-orange-900 mb-3 font-bold">🔒 Segurança</h4>
-                                <ul class="text-gray-700 text-sm space-y-2">
-                                    <li>✓ Valide entrada do usuário</li>
-                                    <li>✓ Proteja dados sensíveis</li>
-                                    <li>✓ Use HTTPS para comunicação web</li>
-                                    <li>✓ Não armazene senhas em texto plano</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width: 90%;"></div></div>
-                    </div>
-                </div>
-
-                <!-- Reflection Section -->
-                <div class="section" id="reflection">
-                    <button class="section-header" onclick="toggleSection('reflection')" aria-expanded="false" aria-controls="reflection-content">
-                        <span>🎓 Reflexão Final: Para Quem é o MIT App Inventor?</span>
-                        <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </button>
-                    <div class="section-content space-y-6" id="reflection-content">
-                        <p class="text-lg text-gray-700">
-                            O MIT App Inventor é <strong>mais adequado para iniciantes</strong>, mas também pode ser uma ferramenta valiosa para desenvolvedores experientes em contextos específicos.
-                        </p>
-
-                        <div class="grid-2">
-                            <div class="bg-gradient-blue">
-                                <h4 class="text-blue-900 mb-4 font-bold text-xl">👨‍🎓 Para Iniciantes</h4>
-                                <p class="text-gray-700 mb-4">
-                                    É uma porta de entrada fantástica para o mundo da programação e do desenvolvimento mobile. Remove a barreira da sintaxe complexa, permitindo que você se concentre na lógica e nos conceitos de design de aplicativos.
-                                </p>
-                                <ul class="text-gray-700 text-sm space-y-2">
-                                    <li>✓ Perfeito para projetos educacionais</li>
-                                    <li>✓ Ideal para prototipagem rápida de ideias</li>
-                                    <li>✓ Ver resultados rapidamente</li>
-                                    <li>✓ Construir confiança em programação</li>
-                                </ul>
-                            </div>
-
-                            <div class="bg-gradient-orange">
-                                <h4 class="text-orange-900 mb-4 font-bold text-xl">👨‍💼 Para Desenvolvedores Experientes</h4>
-                                <p class="text-gray-700 mb-4">
-                                    Pode ser útil para prototipar ideias rapidamente, criar MVPs ou desenvolver ferramentas internas simples sem gastar muito tempo com configurações.
-                                </p>
-                                <ul class="text-gray-700 text-sm space-y-2">
-                                    <li>✓ Prototipagem rápida de conceitos</li>
-                                    <li>✓ Desenvolvimento de MVPs</li>
-                                    <li>✓ Ferramentas internas simples</li>
-                                    <li>✓ Ensino e mentoria</li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="bg-gray-50">
-                            <h4 class="text-gray-900 mb-4 font-bold">🎯 Resumo</h4>
-                            <p class="text-gray-700">
-                                O MIT App Inventor democratiza o desenvolvimento de aplicativos, tornando-o acessível a todos e incentivando a criatividade e a resolução de problemas através da tecnologia. Quer você seja um iniciante curioso ou um desenvolvedor experiente, esta ferramenta oferece uma maneira única e eficaz de trazer suas ideias à vida.
-                            </p>
-                        </div>
-
-                        <div class="bg-blue-50">
-                            <h4 class="text-blue-900 mb-3 font-bold">📚 Próximos Passos</h4>
-                            <p class="text-gray-700 mb-4">
-                                Agora que você entende os conceitos fundamentais do MIT App Inventor, está pronto para:
-                            </p>
-                            <ol class="text-gray-700 text-sm space-y-2">
-                                <li>1. Explorar a plataforma em <a href="https://appinventor.mit.edu" target="_blank" rel="noopener noreferrer">appinventor.mit.edu</a></li>
-                                <li>2. Completar a atividade prática proposta</li>
-                                <li>3. Criar seu primeiro aplicativo</li>
-                                <li>4. Compartilhar suas ideias e aprender com a comunidade</li>
-                                <li>5. Explorar conceitos avançados e integração com APIs</li>
-                                <li>6. Contribuir para projetos de código aberto</li>
-                            </ol>
-                        </div>
-
-                        <div class="bg-orange-50">
-                            <h4 class="text-orange-900 mb-3 font-bold">💡 Dica Final</h4>
-                            <p class="text-gray-700">
-                                Lembre-se: o melhor aplicativo que você pode criar é aquele que resolve um problema real. Comece pequeno, aprenda com a comunidade e continue evoluindo!
-                            </p>
-                        </div>
-                        <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width: 100%;"></div></div>
+                        </a>
                     </div>
                 </div>
             </div>
+            <div class="content-block">
+                <h3><span class="icon">📊</span> Matriz Comparativa</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Ciclo de Vida</th><th>Mudanças</th><th>Entregas</th><th>Abordagem</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Preditivo</strong></td><td><span class="badge badge-green">Baixo</span></td><td><span class="badge badge-green">Baixa</span></td><td>Planejamento completo no início</td></tr>
+                            <tr><td><strong>Incremental</strong></td><td><span class="badge badge-green">Baixo</span></td><td><span class="badge badge-amber">Alta</span></td><td>Entregas por módulos/blocos</td></tr>
+                            <tr><td><strong>Iterativo</strong></td><td><span class="badge badge-red">Alto</span></td><td><span class="badge badge-green">Baixa</span></td><td>Prototipação e refinamento</td></tr>
+                            <tr><td><strong>Adaptativo</strong></td><td><span class="badge badge-red">Alto</span></td><td><span class="badge badge-amber">Alta</span></td><td>Iterativo + Incremental (Sprints)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
 
-            <!-- Footer -->
-            <footer>
-                <div class="footer-content">
-                    <h3>🚀 Pronto para Começar?</h3>
-                    <p>
-                        Agora que você entende os conceitos fundamentais do MIT App Inventor, está preparado para a atividade prática!
-                    </p>
-                    <div class="btn-group">
-                        <a href="https://appinventor.mit.edu" target="_blank" rel="noopener noreferrer" class="btn btn-blue">
-                            Acessar MIT App Inventor
-                        </a>
-                        <a href="https://appinventor.mit.edu/explore/ai2/tutorials" target="_blank" rel="noopener noreferrer" class="btn btn-orange">
-                            Ver Tutoriais Completos
-                        </a>
+        <!-- MÓDULO 05 -->
+        <section id="processos">
+            <div class="section-header">
+                <div class="section-label">Módulo 05</div>
+                <h2 class="section-title">Processos de Projeto e Termo de Abertura (TAP)</h2>
+                <p class="section-desc">Conhecer os processos te deixará ao lado dos melhores profissionais de TI no mercado.</p>
+            </div>
+            <div class="content-block">
+                <h3><span class="icon">📋</span> Termo de Abertura do Projeto (TAP)</h3>
+                <p>O TAP reúne insumos para uma decisão complexa. Pelo TAP, você obterá uma <strong>autorização formal</strong> dos responsáveis.</p>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th style="width: 200px;">Elemento</th><th>Descrição</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Gestor do Projeto</strong></td><td>Definido pelos patrocinadores (sponsors)</td></tr>
+                            <tr><td><strong>Justificativa</strong></td><td>Indica quais projetos devem ser executados primeiro</td></tr>
+                            <tr><td><strong>Restrições</strong></td><td>Limitações de custos, profissionais, infraestrutura e prazo</td></tr>
+                            <tr><td><strong>Escopo</strong></td><td>Descrição clara e completa dos requisitos solicitados</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="content-block">
+                <h3><span class="icon">🔀</span> Dicotomia de Escopo</h3>
+                <div class="grid-2" style="margin-top: 1.5rem;">
+                    <div class="highlight-box info"><div class="highlight-box-title">📁 Escopo do Projeto</div><p>Descreve <strong>todo o trabalho necessário</strong>: processos, atividades, fluxo de sequência e prazos.</p></div>
+                    <div class="highlight-box purple"><div class="highlight-box-title">📦 Escopo do Produto</div><p>Define as <strong>características que o produto precisa ter</strong>: requisitos funcionais e não funcionais.</p></div>
+                </div>
+            </div>
+            <div class="content-block">
+                <h3><span class="icon">⚙️</span> Processo de Execução, Controle e PDCA</h3>
+                <div class="diagram-container">
+                    <svg viewBox="0 0 400 200" width="400" height="200" role="img" aria-label="Ciclo PDCA">
+                        <circle cx="200" cy="100" r="80" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"/>
+                        <path d="M 200 20 A 80 80 0 0 1 280 100" fill="rgba(59,130,246,0.2)" stroke="#3b82f6" stroke-width="2"/>
+                        <text x="250" y="60" text-anchor="middle" fill="#60a5fa" font-size="13" font-weight="bold">PLAN</text>
+                        <path d="M 280 100 A 80 80 0 0 1 200 180" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="2"/>
+                        <text x="250" y="145" text-anchor="middle" fill="#34d399" font-size="13" font-weight="bold">DO</text>
+                        <path d="M 200 180 A 80 80 0 0 1 120 100" fill="rgba(245,158,11,0.2)" stroke="#f59e0b" stroke-width="2"/>
+                        <text x="150" y="145" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="bold">CHECK</text>
+                        <path d="M 120 100 A 80 80 0 0 1 200 20" fill="rgba(139,92,246,0.2)" stroke="#8b5cf6" stroke-width="2"/>
+                        <text x="150" y="60" text-anchor="middle" fill="#a78bfa" font-size="13" font-weight="bold">ACT</text>
+                        <circle cx="200" cy="100" r="30" fill="var(--bg-dark)" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+                        <text x="200" y="96" text-anchor="middle" fill="#f1f5f9" font-size="9" font-weight="bold">CONTROLE</text>
+                        <text x="200" y="110" text-anchor="middle" fill="#94a3b8" font-size="8">CONTÍNUO</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="content-block">
+                <h3><span class="icon">🎂</span> Exemplo Prático: Festa BDParty</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead><tr><th>Processo</th><th>Atividades</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Iniciação</strong></td><td>Dia da festa, premissas, valores, aquisições, qualidade</td></tr>
+                            <tr><td><strong>Planejamento</strong></td><td>Comprometimento de pessoas, compras, local, serviços</td></tr>
+                            <tr><td><strong>Execução</strong></td><td>Comprar, contratar, locar espaço, avisar, festejar</td></tr>
+                            <tr><td><strong>Monitoramento</strong></td><td>Está faltando alegria? Comida? Fez a foto oficial?</td></tr>
+                            <tr><td><strong>Encerramento</strong></td><td>O aniversariante se divertiu? Contas pagas? Divulgar fotos</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- MÓDULO 06 -->
+        <section id="arquitetura">
+            <div class="section-header">
+                <div class="section-label">Módulo 06</div>
+                <h2 class="section-title">Arquitetura de Software</h2>
+                <p class="section-desc">A arquitetura tem impacto direto no prazo, na escolha da tecnologia e no entendimento das regras de negócio.</p>
+            </div>
+            <div class="content-block">
+                <h3><span class="icon">🎯</span> Objetivos da Arquitetura</h3>
+                <p>Segundo Pressman (2021, p. 182), a arquitetura deve:</p>
+                <ol class="numbered-list">
+                    <li><strong>Analisar a efetividade</strong> do projeto no atendimento dos requisitos declarados</li>
+                    <li><strong>Considerar alternativas</strong> em um estágio em que mudanças ainda são fáceis</li>
+                    <li><strong>Reduzir os riscos</strong> associados à construção do software</li>
+                </ol>
+            </div>
+            <div class="content-block">
+                <h3><span class="icon">🏗️</span> Arquitetura em Camadas - SMPA</h3>
+                <p>Para o Sistema de Monitoramento na Produção Agrícola (SMPA):</p>
+                <div class="arch-layers">
+                    <div class="arch-layer l1" onclick="showToast('📱 Camada de Aplicação: Interface com agricultores e gestores.', 'info')">
+                        <div class="arch-layer-num">01</div>
+                        <div class="arch-layer-content"><div class="arch-layer-title">Camada de Aplicação Web</div><div class="arch-layer-desc">Acesso por dispositivos, informações em tempo real, alertas e decisões informadas.</div></div>
+                        <div class="arch-layer-tag">React / Mobile</div>
+                    </div>
+                    <div class="arch-layer l2" onclick="showToast('🧠 Camada de Processamento: Lógica de negócio e IA.', 'info')">
+                        <div class="arch-layer-num">02</div>
+                        <div class="arch-layer-content"><div class="arch-layer-title">Camada de Processamento e Análise</div><div class="arch-layer-desc">Dados processados, limpos e analisados. Aprendizado de máquina para prever condições.</div></div>
+                        <div class="arch-layer-tag">Python / ML</div>
+                    </div>
+                    <div class="arch-layer l3" onclick="showToast('🌾 Camada IoT: Sensores espalhados pela fazenda.', 'info')">
+                        <div class="arch-layer-num">03</div>
+                        <div class="arch-layer-content"><div class="arch-layer-title">Camada de Dispositivos IoT</div><div class="arch-layer-desc">Coleta de dados: temperatura, umidade do solo, níveis de água, qualidade.</div></div>
+                        <div class="arch-layer-tag">MQTT / Sensores</div>
+                    </div>
+                    <div class="arch-layer l4" onclick="showToast('💾 Camada de Dados: Persistência confiável.', 'info')">
+                        <div class="arch-layer-num">04</div>
+                        <div class="arch-layer-content"><div class="arch-layer-title">Camada de Armazenamento</div><div class="arch-layer-desc">Bancos de dados relacional, NoSQL ou combinação para histórico produtivo.</div></div>
+                        <div class="arch-layer-tag">PostgreSQL</div>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="footer-credits">
-                    <p>© 2026 Ebook MIT App Inventor | Material Educativo Completo</p>
-                    <p>
-                        Desenvolvido com ❤️ para apoiar sua jornada de aprendizado em desenvolvimento mobile
-                    </p>
+        <!-- MÓDULO 07 -->
+        <section id="caso-pratico">
+            <div class="section-header">
+                <div class="section-label">Módulo 07</div>
+                <h2 class="section-title">Estudo de Caso: servAgriTech</h2>
+                <p class="section-desc">Aplique todos os conceitos aprendidos em um cenário real do agronegócio.</p>
+            </div>
+            <div class="case-study-box">
+                <div class="case-study-label">Caso Prático Real</div>
+                <h3 class="case-study-title">🌾 servAgriTech</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Sistema de Serviços Tecnológicos Agrícolas</p>
+                <div class="grid-2">
+                    <div>
+                        <h4 style="margin-bottom: 1rem; color: var(--text-main);">Serviços Oferecidos:</h4>
+                        <ul class="styled-list">
+                            <li>Serviços com equipamentos agrícolas</li>
+                            <li>Acompanhamento da cultura</li>
+                            <li>Monitoramento de aplicações</li>
+                            <li>Apresentação de resultados</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 1rem; color: var(--text-main);">Funcionalidades do App:</h4>
+                        <ul class="styled-list">
+                            <li>Contratação do serviço</li>
+                            <li>Registro dos serviços prestados</li>
+                            <li>Divulgação dos resultados</li>
+                            <li>Histórico de serviços</li>
+                        </ul>
+                    </div>
                 </div>
-            </footer>
+            </div>
+            <div class="content-block" style="margin-top: 2rem;">
+                <h3><span class="icon">🔗</span> Aplicação dos Conceitos</h3>
+                <div class="grid-2" style="margin-top: 1.5rem;">
+                    <div class="card" style="border-left: 4px solid var(--emerald);"><div class="card-icon green">🌱</div><h4>Ciclo de Vida</h4><p><strong>Adaptativo/Iterativo</strong> com prototipação devido à alta volatilidade do ambiente de campo.</p></div>
+                    <div class="card" style="border-left: 4px solid var(--primary);"><div class="card-icon blue">👥</div><h4>Gestão de Stakeholders</h4><p>Matriz RACI alinhando engenheiros agrônomos e desenvolvedores de TI.</p></div>
+                    <div class="card" style="border-left: 4px solid var(--amber);"><div class="card-icon amber">🏗️</div><h4>Arquitetura</h4><p><strong>Camadas com Microsserviços</strong> para desacoplar dados IoT de relatórios financeiros.</p></div>
+                    <div class="card" style="border-left: 4px solid var(--secondary);"><div class="card-icon purple">🔧</div><h4>Equipamentos</h4><p>Adubação, pulverização, colheitadeiras dimensionadas, tratores adequados, sensores IoT.</p></div>
+                </div>
+            </div>
+
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <div class="quiz-icon">🧪</div>
+                    <div><div class="quiz-title">Verificação de Aprendizagem</div><div class="quiz-subtitle">Teste seus conhecimentos sobre a Unidade I</div></div>
+                </div>
+                <div class="quiz-question"><strong>Pergunta:</strong> Um projeto possui alto grau de incerteza de requisitos, necessita de entregas rápidas e exige intensa interação com especialistas de negócio. Qual ciclo de vida é o mais recomendado?</div>
+                <div class="quiz-options" id="quizOptions">
+                    <div class="quiz-option" onclick="checkAnswer(this, false)" tabindex="0" onkeydown="if(event.key==='Enter')checkAnswer(this, false)"><span class="quiz-option-letter">A</span><span>Ciclo de Vida Preditivo (Waterfall)</span></div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)" tabindex="0" onkeydown="if(event.key==='Enter')checkAnswer(this, false)"><span class="quiz-option-letter">B</span><span>Ciclo de Vida Incremental sem iterações</span></div>
+                    <div class="quiz-option" onclick="checkAnswer(this, true)" tabindex="0" onkeydown="if(event.key==='Enter')checkAnswer(this, true)"><span class="quiz-option-letter">C</span><span>Ciclo de Vida Adaptativo (Ágil/Scrum)</span></div>
+                    <div class="quiz-option" onclick="checkAnswer(this, false)" tabindex="0" onkeydown="if(event.key==='Enter')checkAnswer(this, false)"><span class="quiz-option-letter">D</span><span>Ciclo de Vida Iterativo puro</span></div>
+                </div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+            </div>
+        </section>
+
+        <section id="referencias" style="margin-bottom: 3rem;">
+            <div class="section-header"><div class="section-label">Bibliografia</div><h2 class="section-title">Referências Bibliográficas</h2></div>
+            <div class="content-block">
+                <ul class="references-list">
+                    <li>CAMARGO, R.; RIBAS, T. <strong>Gestão ágil de projetos</strong>. São Paulo: Saraiva Educação, 2019.</li>
+                    <li>CAVALCANTI, F. R. P. <strong>Fundamentos de gestão de projetos: gestão de riscos</strong>. São Paulo: Atlas, 2016.</li>
+                    <li>MAXIMIANO, A. C. A.; VERONEZE, F. <strong>Gestão de projetos: preditiva, ágil e estratégica</strong>. Barueri: Atlas, 2022.</li>
+                    <li>MENEZES, L. C. M. <strong>Gestão de projetos</strong>. 4. ed. São Paulo: Atlas, 2018.</li>
+                    <li>PRESSMAN, R. S. <strong>Engenharia de Software: uma abordagem profissional</strong>. 9. ed. Porto Alegre: AMGH, 2021.</li>
+                    <li>WYSOCKI, R. K.; MARQUES, A. S. <strong>Gestão eficaz de projetos</strong>. São Paulo: Saraiva Educação, 2020.</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">&lt;DevProj/&gt;</div>
+            <div class="footer-divider"></div>
+            <p class="footer-text">Material educacional desenvolvido para o curso de <strong>Análise e Desenvolvimento de Sistemas</strong><br>Disciplina: Projeto de Software • Unidade I</p>
+            <p class="footer-professor">Prof. Me Marco Ikuro Hisatomi</p>
         </div>
-    </main>
+    </footer>
 
     <script>
-        /**
-         * Alterna a visibilidade de uma seção
-         * @param {string} id - O ID da seção a ser alternada
-         */
-        function toggleSection(id) {
-            const section = document.getElementById(id);
-            if (!section) {
-                console.warn('Seção não encontrada:', id);
-                return;
-            }
-            
-            const content = section.querySelector('.section-content');
-            const header = section.querySelector('.section-header');
-            const chevron = header ? header.querySelector('.chevron') : null;
-            
-            if (content) {
-                const isExpanded = content.classList.toggle('active');
-                
-                // Atualiza aria-expanded para acessibilidade
-                if (header) {
-                    header.setAttribute('aria-expanded', isExpanded);
-                }
-                
-                // Rotaciona o chevron
-                if (chevron) {
-                    if (isExpanded) {
-                        chevron.classList.add('rotated');
-                    } else {
-                        chevron.classList.remove('rotated');
-                    }
-                }
-            }
+        // Menu
+        function toggleMenu() {
+            const nav = document.getElementById('mobileNav');
+            const btn = document.querySelector('.menu-toggle');
+            const isOpen = nav.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen);
+            btn.textContent = isOpen ? '✕' : '☰';
+        }
+        function closeMenu() {
+            document.getElementById('mobileNav').classList.remove('open');
+            const btn = document.querySelector('.menu-toggle');
+            btn.setAttribute('aria-expanded', 'false');
+            btn.textContent = '☰';
         }
 
-        /**
-         * Abre o menu lateral
-         */
-        function openNavSidebar() {
-            const sidebar = document.getElementById('navSidebar');
-            const overlay = document.getElementById('navOverlay');
-            const toggle = document.getElementById('navToggle');
-            
-            if (sidebar) {
-                sidebar.classList.add('open');
-            }
-            if (overlay) {
-                overlay.classList.add('visible');
-            }
-            if (toggle) {
-                toggle.classList.add('active');
-                toggle.setAttribute('aria-expanded', 'true');
-                toggle.setAttribute('aria-label', 'Fechar índice');
-            }
-        }
-
-        /**
-         * Fecha o menu lateral
-         */
-        function closeNavSidebar() {
-            const sidebar = document.getElementById('navSidebar');
-            const overlay = document.getElementById('navOverlay');
-            const toggle = document.getElementById('navToggle');
-            
-            if (sidebar) {
-                sidebar.classList.remove('open');
-            }
-            if (overlay) {
-                overlay.classList.remove('visible');
-            }
-            if (toggle) {
-                toggle.classList.remove('active');
-                toggle.setAttribute('aria-expanded', 'false');
-                toggle.setAttribute('aria-label', 'Abrir índice');
-            }
-        }
-
-        /**
-         * Alterna o estado do menu lateral
-         */
-        function toggleNavSidebar() {
-            const sidebar = document.getElementById('navSidebar');
-            if (sidebar && sidebar.classList.contains('open')) {
-                closeNavSidebar();
-            } else {
-                openNavSidebar();
-            }
-        }
-
-        /**
-         * Rola a página para uma seção específica e a expande
-         * @param {string} id - O ID da seção de destino
-         */
+        // Scroll
         function scrollToSection(id) {
-            const section = document.getElementById(id);
-            if (!section) {
-                console.warn('Seção não encontrada:', id);
-                return;
-            }
-            
-            const content = section.querySelector('.section-content');
-            const header = section.querySelector('.section-header');
-            const chevron = header ? header.querySelector('.chevron') : null;
-            
-            // Expande a seção se estiver fechada
-            if (content && !content.classList.contains('active')) {
-                content.classList.add('active');
-                
-                if (header) {
-                    header.setAttribute('aria-expanded', 'true');
-                }
-                
-                if (chevron) {
-                    chevron.classList.add('rotated');
-                }
-            }
-            
-            // Atualiza o botão de navegação ativo
-            updateActiveNavButton(id);
-            
-            // Fecha o menu lateral
-            closeNavSidebar();
-            
-            // Rola suavemente para a seção
-            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
         }
 
-        /**
-         * Atualiza o estado do botão de navegação ativo
-         * @param {string} activeId - O ID da seção ativa
-         */
-        function updateActiveNavButton(activeId) {
-            const navButtons = document.querySelectorAll('.nav-btn');
-            navButtons.forEach(function(btn) {
-                btn.classList.remove('active');
-                btn.removeAttribute('aria-current');
-            });
-            
-            // Encontra e ativa o botão correspondente
-            navButtons.forEach(function(btn) {
-                const onclickAttr = btn.getAttribute('onclick');
-                if (onclickAttr && onclickAttr.includes(activeId)) {
-                    btn.classList.add('active');
-                    btn.setAttribute('aria-current', 'true');
-                }
-            });
+        // Tabs
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            btn.classList.add('active');
         }
 
-        // Inicialização quando o DOM estiver pronto
-        document.addEventListener('DOMContentLoaded', function() {
-            // Garante que a primeira seção esteja expandida
-            const firstSection = document.querySelector('.section');
-            if (firstSection) {
-                const firstContent = firstSection.querySelector('.section-content');
-                const firstHeader = firstSection.querySelector('.section-header');
-                const firstChevron = firstHeader ? firstHeader.querySelector('.chevron') : null;
-                
-                if (firstContent && !firstContent.classList.contains('active')) {
-                    firstContent.classList.add('active');
-                }
-                
-                if (firstHeader) {
-                    firstHeader.setAttribute('aria-expanded', 'true');
-                }
-                
-                if (firstChevron) {
-                    firstChevron.classList.add('rotated');
-                }
-            }
-            
-            // Inicializa os controles do menu lateral
-            const navToggle = document.getElementById('navToggle');
-            const navOverlay = document.getElementById('navOverlay');
-            
-            if (navToggle) {
-                navToggle.addEventListener('click', toggleNavSidebar);
-            }
-            
-            if (navOverlay) {
-                navOverlay.addEventListener('click', closeNavSidebar);
-            }
-            
-            // Fecha o menu com a tecla Escape
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    const sidebar = document.getElementById('navSidebar');
-                    if (sidebar && sidebar.classList.contains('open')) {
-                        closeNavSidebar();
-                    }
-                }
-            });
-        });
+        // Toast
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            toast.setAttribute('role', 'alert');
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
 
-        // Suporte para navegação por teclado nos acordeões
-        document.addEventListener('keydown', function(e) {
-            const focusedElement = document.activeElement;
-            
-            if (focusedElement && focusedElement.classList.contains('section-header')) {
-                const section = focusedElement.closest('.section');
-                
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    const sectionId = section ? section.id : null;
-                    if (sectionId) {
-                        toggleSection(sectionId);
-                    }
-                }
+        // Quiz
+        let quizAnswered = false;
+        function checkAnswer(element, isCorrect) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            const options = document.querySelectorAll('.quiz-option');
+            const feedback = document.getElementById('quizFeedback');
+            options.forEach(opt => { opt.classList.add('disabled'); opt.style.pointerEvents = 'none'; });
+
+            if (isCorrect) {
+                element.classList.add('correct');
+                feedback.className = 'quiz-feedback show correct';
+                feedback.innerHTML = '✅ <strong>Correto!</strong> O ciclo de vida Adaptativo (Ágil/Scrum) é ideal para cenários com alto grau de incerteza, entregas frequentes e intensa interação com stakeholders.';
+            } else {
+                element.classList.add('wrong');
+                options[2].classList.add('correct');
+                feedback.className = 'quiz-feedback show wrong';
+                feedback.innerHTML = '❌ <strong>Incorreto.</strong> A resposta correta é a <strong>C - Adaptativo (Ágil)</strong>. O modelo preditivo exige requisitos estáveis e o iterativo puro tem baixa frequência de entrega.';
             }
+        }
+
+        // Progress Bar & Active Nav
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById('progressBar').style.width = (winScroll / height) * 100 + '%';
+
+            let current = '';
+            document.querySelectorAll('section[id]').forEach(section => {
+                if (window.scrollY >= section.offsetTop - 150) current = section.getAttribute('id');
+            });
+
+            document.querySelectorAll('.nav-desktop .nav-link').forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+            });
+
+            const sectionIds = ['gestao', 'equipe', 'conflitos', 'ciclo-vida', 'processos', 'arquitetura', 'caso-pratico'];
+            document.querySelectorAll('.topic-btn').forEach((btn, index) => {
+                btn.classList.toggle('active', sectionIds[index] === current);
+            });
         });
     </script>
 </body>
